@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  featured?: boolean;
+}
+
+const { project, featured = false } = Astro.props;
+const { order, title, subtitle, description, stack } = project.data;
+---
+
+<article class:list={['project', { 'project--featured': featured }]}>
+  <p class="project-index">{order.toString().padStart(2, '0')}</p>
+  <div class="project-name">
+    <h3>{title}</h3>
+    <p>{subtitle}</p>
+  </div>
+  <p class="project-description">{description}</p>
+  <p class="project-stack">{stack.join(' · ')}</p>
+</article>

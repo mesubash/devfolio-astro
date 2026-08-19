@@ -1,0 +1,23 @@
+<button class="theme-toggle" type="button" aria-label="Switch color theme" data-theme-toggle>
+  <span aria-hidden="true">Light</span>
+  <span class="toggle-rule" aria-hidden="true"></span>
+  <span aria-hidden="true">Dark</span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+  const syncTheme = (theme: 'light' | 'dark') => {
+    root.dataset.theme = theme;
+    localStorage.theme = theme;
+    toggle?.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    if (themeMeta) themeMeta.content = theme === 'dark' ? '#272c30' : '#ffffff';
+  };
+
+  toggle?.addEventListener('click', () =>
+    syncTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'),
+  );
+  syncTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+</script>
