@@ -232,7 +232,7 @@ textarea:focus-visible {
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(4.4rem, 22vw, 5.65rem);
+  font-size: min(clamp(4.4rem, 22vw, 5.65rem), 17svh);
   font-weight: 600;
   letter-spacing: -0.075em;
   line-height: 0.82;
@@ -287,7 +287,7 @@ textarea:focus-visible {
 
 .hero-detail p {
   margin: 0 0 0.25rem;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-align: right;
@@ -427,6 +427,9 @@ textarea:focus-visible {
 .project-visit {
   --magnetic-x: 0px;
   --magnetic-y: 0px;
+  --magnetic-angle: 0deg;
+  --magnetic-stretch: 1;
+  --magnetic-squash: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -441,7 +444,11 @@ textarea:focus-visible {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  transform: translate3d(var(--magnetic-x), var(--magnetic-y), 0);
+  /* Rotate into the pull axis, scale, rotate back: the pill stretches toward
+     the cursor and thins across it. Overshooting easing gives the snap back. */
+  transform: translate3d(var(--magnetic-x), var(--magnetic-y), 0)
+    rotate(var(--magnetic-angle)) scale(var(--magnetic-stretch), var(--magnetic-squash))
+    rotate(calc(-1 * var(--magnetic-angle)));
   transition: transform 420ms cubic-bezier(0.22, 1.2, 0.36, 1);
   will-change: transform;
 }
@@ -449,10 +456,14 @@ textarea:focus-visible {
 .project-visit-content {
   --magnetic-label-x: 0px;
   --magnetic-label-y: 0px;
+  --magnetic-label-angle: 0deg;
+  --magnetic-label-relax: 1;
   display: inline-flex;
   gap: 0.45rem;
   align-items: center;
-  transform: translate3d(var(--magnetic-label-x), var(--magnetic-label-y), 0);
+  transform: translate3d(var(--magnetic-label-x), var(--magnetic-label-y), 0)
+    rotate(var(--magnetic-label-angle)) scale(var(--magnetic-label-relax), 1)
+    rotate(calc(-1 * var(--magnetic-label-angle)));
   transition: transform 420ms cubic-bezier(0.22, 1.2, 0.36, 1);
   will-change: transform;
   white-space: nowrap;
@@ -505,9 +516,12 @@ textarea:focus-visible {
 }
 
 .display-copy {
-  max-width: 10ch;
-  margin: 0 0 2rem;
-  font-size: clamp(3.5rem, 15vw, 5.6rem);
+  /* 10ch broke this into five stacked lines that crowded the Experience
+     column. Wider measure, smaller cap, and a height bound so it stays a
+     statement rather than a wall. */
+  max-width: 14ch;
+  margin: 0 0 2.5rem;
+  font-size: min(clamp(3.5rem, 15vw, 4.7rem), 11svh);
   font-weight: 600;
   letter-spacing: -0.07em;
   line-height: 0.94;
@@ -646,7 +660,7 @@ textarea:focus-visible {
 
 .stack-mark figcaption span {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.76rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -790,6 +804,22 @@ textarea:focus-visible {
 
 .form-status:empty {
   display: none;
+}
+
+.work-outro {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--rule);
+  padding-top: 2rem;
+}
+
+.work-outro p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--muted);
 }
 
 .notfound-links {
@@ -952,7 +982,7 @@ textarea:focus-visible {
 
   .hero h1 {
     grid-column: 1 / 9;
-    font-size: clamp(6.6rem, 14vw, 10.5rem);
+    font-size: min(clamp(6.6rem, 14vw, 10.5rem), 17svh);
   }
 
   .hero-intro {
@@ -1093,7 +1123,7 @@ textarea:focus-visible {
     bottom: 0.55rem;
     display: block;
     color: var(--muted);
-    font-size: 0.67rem;
+    font-size: 0.76rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -1134,7 +1164,7 @@ textarea:focus-visible {
     grid-column: 1 / 8;
     grid-row: 1;
     align-self: start;
-    font-size: clamp(7.5rem, 11.5vw, 11.5rem);
+    font-size: min(clamp(7.5rem, 11.5vw, 11.5rem), 17svh);
   }
 
   .hero-intro {
@@ -1201,6 +1231,21 @@ textarea:focus-visible {
     color: var(--panel-ink);
   }
 
+  .project-counter-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .rail-link {
+    align-self: start;
+    border-bottom: 1px solid currentColor;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
   .project-counter-numbers {
     position: relative;
     height: clamp(8rem, 13vw, 12rem);
@@ -1251,6 +1296,10 @@ textarea:focus-visible {
     border-top: 0;
   }
 
+  .projects-scroll .project:last-child {
+    margin-bottom: 0;
+  }
+
   .project {
     position: sticky;
     z-index: var(--project-order);
@@ -1259,10 +1308,14 @@ textarea:focus-visible {
     gap: 1.5rem;
     height: 100svh;
     min-height: 100svh;
+    /* Each card pins for its own height plus this margin, so a project gets
+       roughly 1.6 viewports of scroll to be read instead of being shoved off
+       by the next one after exactly one. */
+    margin-bottom: 60svh;
     align-content: center;
     align-items: start;
     overflow: hidden;
-    padding: clamp(4rem, 7vw, 8rem) clamp(2.5rem, 5vw, 6rem);
+    padding: clamp(3.5rem, 6vw, 7rem) clamp(2.5rem, 5vw, 6rem);
     background: var(--bg);
     transform: translateY(1rem);
     transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -1282,12 +1335,12 @@ textarea:focus-visible {
   }
 
   .project-name h3 {
-    font-size: clamp(3.25rem, 4.2vw, 4.5rem);
+    font-size: min(clamp(3.25rem, 5.4vw, 7rem), 13svh);
   }
 
   .project-description {
     grid-column: 6 / 10;
-    font-size: clamp(1.05rem, 1.25vw, 1.35rem);
+    font-size: clamp(1.05rem, 1.55vw, 1.75rem);
   }
 
   .project-stack {
@@ -1295,18 +1348,18 @@ textarea:focus-visible {
   }
 
   .project-description p + p {
-    font-size: clamp(0.9rem, 1vw, 1.05rem);
+    font-size: clamp(0.9rem, 1.1vw, 1.25rem);
   }
 
   .project-details {
     grid-column: 1 / 13;
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
     gap: 1.5rem;
-    margin-top: clamp(3rem, 7vh, 5rem);
+    margin-top: clamp(3rem, 6vh, 4.5rem);
   }
 
   .project-details li {
-    font-size: 0.82rem;
+    font-size: clamp(0.82rem, 0.95vw, 1rem);
   }
 
   .project.is-active {
@@ -1391,4 +1444,24 @@ textarea:focus-visible {
   .project {
     transition: none;
   }
+}
+
+.header-resume,
+.hero-link,
+.rail-link,
+.project-source,
+.footer-links a,
+.text-link {
+  position: relative;
+}
+
+.header-resume::after,
+.hero-link::after,
+.rail-link::after,
+.project-source::after,
+.footer-links a::after,
+.text-link::after {
+  content: '';
+  position: absolute;
+  inset: -0.4rem 0;
 }
