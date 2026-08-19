@@ -42,12 +42,32 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div id="top"></div>
     <slot />
+
+    <a class="to-top" href="#top" hidden>
+      <span class="to-top-arrow" aria-hidden="true">&uarr;</span>
+      <span class="to-top-label">Back to top</span>
+    </a>
     <script>
       import Lenis from 'lenis';
       import 'lenis/dist/lenis.css';
 
+      // anchors: true lets Lenis smooth-scroll the #top link itself.
       new Lenis({ autoRaf: true, anchors: true });
+
+      // Reveal the floating button once #top is a full viewport behind us.
+      // IntersectionObserver instead of a scroll listener: no per-frame work.
+      const toTop = document.querySelector<HTMLAnchorElement>('.to-top');
+      const topAnchor = document.getElementById('top');
+      if (toTop && topAnchor) {
+        new IntersectionObserver(
+          ([entry]) => {
+            toTop.hidden = entry.isIntersecting;
+          },
+          { rootMargin: '100% 0px 0px 0px' },
+        ).observe(topAnchor);
+      }
     </script>
   </body>
 </html>

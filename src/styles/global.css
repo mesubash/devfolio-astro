@@ -791,6 +791,69 @@ textarea:focus-visible {
   display: none;
 }
 
+/* Floating back-to-top. Plain anchor to #top — Lenis (anchors: true) does
+   the smooth scroll, so there is no click handler. */
+.to-top {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    translate 0.3s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Override the UA display:none so the reveal can transition. */
+.to-top[hidden] {
+  display: grid;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 0.75rem;
+  pointer-events: none;
+}
+
+.to-top-arrow {
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: translate 0.2s ease;
+}
+
+.to-top-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.to-top:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.to-top:hover .to-top-arrow {
+  translate: 0 -0.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top,
+  .to-top-arrow {
+    transition: none;
+  }
+}
+
 .site-footer {
   border-top: 1px solid var(--rule);
 }
