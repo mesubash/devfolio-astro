@@ -43,5 +43,11 @@ const { title, description } = Astro.props;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    <script>
+      import Lenis from 'lenis';
+      import 'lenis/dist/lenis.css';
+
+      new Lenis({ autoRaf: true, anchors: true });
+    </script>
   </body>
 </html>

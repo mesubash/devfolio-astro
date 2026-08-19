@@ -44,16 +44,62 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       </div>
     </section>
 
-    <section class="section shell" id="work" aria-labelledby="work-title">
-      <header class="section-heading">
+    <section class="section work-section" id="work" aria-labelledby="work-title">
+      <header class="section-heading shell">
         <h2 id="work-title">Selected work</h2>
         <p>01 / Work</p>
       </header>
 
-      <div class="projects">
-        {projects.map((project, index) => <ProjectRow project={project} featured={index === 0} />)}
+      <div class="projects-scroll" data-project-sequence>
+        <aside class="project-rail" aria-hidden="true">
+          <div class="project-counter">
+            <div class="project-counter-numbers">
+              {projects.map((project, index) => (
+                <span
+                  class:list={{ 'is-current': index === 0, 'is-after': index > 0 }}
+                  data-project-counter-number={project.data.order}
+                >
+                  {project.data.order.toString().padStart(2, '0')}
+                </span>
+              ))}
+            </div>
+            <p>Project <span>/ {projects.length.toString().padStart(2, '0')}</span></p>
+          </div>
+        </aside>
+
+        <div class="projects">
+          {projects.map((project, index) => <ProjectRow project={project} featured={index === 0} />)}
+        </div>
       </div>
     </section>
+
+    <script>
+      const projectPanels = [...document.querySelectorAll<HTMLElement>('[data-project-order]')];
+      const counterNumbers = [
+        ...document.querySelectorAll<HTMLElement>('[data-project-counter-number]'),
+      ];
+
+      const activateProject = (activeProject: HTMLElement) => {
+        const activeOrder = Number(activeProject.dataset.projectOrder);
+        projectPanels.forEach((project) => project.classList.toggle('is-active', project === activeProject));
+        counterNumbers.forEach((number) => {
+          const order = Number(number.dataset.projectCounterNumber);
+          number.classList.toggle('is-current', order === activeOrder);
+          number.classList.toggle('is-before', order < activeOrder);
+          number.classList.toggle('is-after', order > activeOrder);
+        });
+      };
+
+      const projectObserver = new IntersectionObserver(
+        (entries) => {
+          const activeEntry = entries.find((entry) => entry.isIntersecting);
+          if (activeEntry) activateProject(activeEntry.target as HTMLElement);
+        },
+        { rootMargin: '-49% 0px -49%', threshold: 0 },
+      );
+
+      projectPanels.forEach((project) => projectObserver.observe(project));
+    </script>
 
     <section class="section shell" id="about" aria-labelledby="about-title">
       <header class="section-heading">

@@ -10,7 +10,10 @@ const { project, featured = false } = Astro.props;
 const { order, title, subtitle, description, result, href, stack } = project.data;
 ---
 
-<article class:list={['project', { 'project--featured': featured }]}>
+<article
+  class:list={['project', { 'project--featured': featured, 'is-active': featured }]}
+  data-project-order={order}
+>
   <p class="project-index">{order.toString().padStart(2, '0')}</p>
   <div class="project-name">
     <h3>{title}</h3>
