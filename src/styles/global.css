@@ -294,7 +294,7 @@ textarea:focus-visible {
   text-transform: uppercase;
 }
 
-.hero-count {
+.hero-clock {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
@@ -304,14 +304,15 @@ textarea:focus-visible {
   padding-top: 1rem;
 }
 
-.hero-count span {
-  font-size: 4.4rem;
+.hero-clock span {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
   font-weight: 600;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.055em;
   line-height: 0.85;
+  font-variant-numeric: tabular-nums;
 }
 
-.hero-count p {
+.hero-clock p {
   margin: 0;
   font-size: 0.82rem;
   font-weight: 600;
@@ -958,14 +959,14 @@ textarea:focus-visible {
     margin-top: 0;
   }
 
-  .hero-count {
+  .hero-clock {
     grid-column: 8 / 13;
     align-self: end;
     margin-top: 4rem;
   }
 
-  .hero-count span {
-    font-size: clamp(5.5rem, 11vw, 8.5rem);
+  .hero-clock span {
+    font-size: clamp(3.6rem, 7vw, 5.6rem);
   }
 
   .project {
@@ -1145,7 +1146,7 @@ textarea:focus-visible {
     writing-mode: vertical-rl;
   }
 
-  .hero-count {
+  .hero-clock {
     grid-column: 9 / 13;
     grid-row: 2;
   }
