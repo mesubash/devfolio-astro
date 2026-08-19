@@ -26,9 +26,18 @@ const { title, description } = Astro.props;
     />
     <title>{title}</title>
     <script is:inline>
-      document.documentElement.dataset.theme =
-        localStorage.theme ||
-        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const PORTFOLIO_THEME_STORAGE_KEY = '_ssd_pf_theme';
+      const savedPortfolioTheme = localStorage.getItem(PORTFOLIO_THEME_STORAGE_KEY);
+      const activePortfolioTheme =
+        savedPortfolioTheme === 'dark' || savedPortfolioTheme === 'light'
+          ? savedPortfolioTheme
+          : matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+      document.documentElement.dataset.theme = activePortfolioTheme;
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute('content', activePortfolioTheme === 'dark' ? '#272c30' : '#ffffff');
     </script>
   </head>
   <body>

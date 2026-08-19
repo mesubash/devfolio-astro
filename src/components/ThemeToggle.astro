@@ -20,6 +20,7 @@
 </svg>
 
 <script>
+  const PORTFOLIO_THEME_STORAGE_KEY = '_ssd_pf_theme';
   const root = document.documentElement;
   const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -28,9 +29,9 @@
   const wipeFront = wipe?.querySelector<SVGPathElement>('[data-wipe-front]');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const syncTheme = (theme: 'light' | 'dark') => {
+  const syncTheme = (theme: 'light' | 'dark', persist = false) => {
     root.dataset.theme = theme;
-    localStorage.theme = theme;
+    if (persist) localStorage.setItem(PORTFOLIO_THEME_STORAGE_KEY, theme);
     toggle?.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
     toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
     if (themeMeta) themeMeta.content = theme === 'dark' ? '#272c30' : '#ffffff';
@@ -78,7 +79,7 @@
     const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     if (wipe?.classList.contains('is-active')) return;
     if (!wipe || reduceMotion.matches) {
-      syncTheme(theme);
+      syncTheme(theme, true);
       return;
     }
 
@@ -87,7 +88,7 @@
     wipe.classList.add('is-active');
     toggle.setAttribute('aria-busy', 'true');
     await animateWipe(false);
-    syncTheme(theme);
+    syncTheme(theme, true);
     await animateWipe(true);
     wipe.classList.remove('is-active');
     toggle.removeAttribute('aria-busy');
