@@ -472,9 +472,8 @@ textarea:focus-visible {
 .experience p,
 .experience h4,
 .working-set p,
-.working-set dl,
-.working-set dt,
-.working-set dd {
+.stack-mark,
+.stack-mark figcaption {
   margin: 0;
 }
 
@@ -511,24 +510,65 @@ textarea:focus-visible {
   margin-top: 1.5rem;
 }
 
-.working-set dl {
+.stack-symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.stack-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 2rem;
   border-top: 1px solid var(--rule);
 }
 
-.working-set dl > div {
+.stack-mark {
+  display: flex;
+  min-height: 9rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
   border-bottom: 1px solid var(--rule);
-  padding-block: 1.25rem;
+  color: var(--ink);
+  text-align: center;
 }
 
-.working-set dt {
+.stack-mark:nth-child(odd) {
+  border-right: 1px solid var(--rule);
+}
+
+.stack-mark > svg {
+  width: 3rem;
+  height: 3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.stack-mark figcaption {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.stack-mark strong {
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
-.working-set dd {
-  margin-top: 0.5rem;
+.stack-mark figcaption span {
   color: var(--muted);
-  line-height: 1.65;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stack-stage-note {
+  display: none;
 }
 
 .home-contact-copy {
@@ -776,8 +816,83 @@ textarea:focus-visible {
     gap: 2rem;
   }
 
-  .working-set dl {
+  .stack-stage {
+    position: relative;
+    display: block;
+    height: 34rem;
     margin-top: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .stack-mark {
+    --scale: 1;
+    position: absolute;
+    z-index: 1;
+    top: var(--y);
+    left: var(--x);
+    width: 4rem;
+    min-height: 0;
+    border: 0;
+    transform: translate(-50%, -50%) rotate(var(--r)) scale(var(--scale));
+    transform-origin: center;
+    transition: transform 260ms ease;
+  }
+
+  .stack-mark:nth-child(odd) {
+    border: 0;
+  }
+
+  .stack-mark > svg {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .stack-mark figcaption {
+    position: absolute;
+    top: calc(100% + 0.65rem);
+    left: 50%;
+    width: max-content;
+    max-width: 11rem;
+    padding: 0.5rem 0.65rem;
+    transform: translate(-50%, 0.35rem);
+    background: var(--ink);
+    color: var(--bg);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease;
+  }
+
+  .stack-mark figcaption span {
+    color: color-mix(in srgb, var(--bg), transparent 22%);
+  }
+
+  .stack-mark:hover,
+  .stack-mark:focus-visible {
+    z-index: 3;
+  }
+
+  .stack-mark:hover figcaption,
+  .stack-mark:focus-visible figcaption {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  .stack-mark:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 0.45rem;
+  }
+
+  .stack-stage-note {
+    position: absolute;
+    right: 0;
+    bottom: 0.55rem;
+    display: block;
+    color: var(--muted);
+    font-size: 0.67rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .footer-links {
@@ -917,7 +1032,7 @@ textarea:focus-visible {
     grid-column: 1 / 4;
   }
 
-  .working-set dl {
+  .stack-stage {
     grid-column: 4 / 13;
   }
 
@@ -955,6 +1070,11 @@ textarea:focus-visible {
   .theme-toggle svg,
   .theme-rays,
   .theme-cutout {
+    transition: none;
+  }
+
+  .stack-mark,
+  .stack-mark figcaption {
     transition: none;
   }
 }

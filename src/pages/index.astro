@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ProjectRow from '../components/ProjectRow.astro';
+import WorkingSet from '../components/WorkingSet.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -120,28 +121,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
             rel="noreferrer">Open résumé ↗</a
           >
         </header>
-        <dl>
-          <div>
-            <dt>Backend and APIs</dt>
-            <dd>Java · Spring Boot · Node.js · Express · FastAPI · REST APIs</dd>
-          </div>
-          <div>
-            <dt>Data and messaging</dt>
-            <dd>PostgreSQL · MySQL · MongoDB · Redis · RabbitMQ</dd>
-          </div>
-          <div>
-            <dt>Mobile and frontend</dt>
-            <dd>Flutter · React · Next.js · Tailwind CSS</dd>
-          </div>
-          <div>
-            <dt>Runtime</dt>
-            <dd>Docker · AWS · Nginx · Linux · VPS · Git · CI/CD</dd>
-          </div>
-          <div>
-            <dt>Data and ML</dt>
-            <dd>Python · TensorFlow · scikit-learn · Pandas · NumPy</dd>
-          </div>
-        </dl>
+        <WorkingSet />
       </div>
     </section>
 
