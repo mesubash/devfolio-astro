@@ -99,7 +99,9 @@ const person = {
       import 'lenis/dist/lenis.css';
 
       // anchors: true lets Lenis smooth-scroll the #top link itself.
-      new Lenis({ autoRaf: true, anchors: true });
+      // lerp below the 0.1 default: the stacked project cards read as rushed
+      // when the viewport catches up to the wheel too quickly.
+      new Lenis({ autoRaf: true, anchors: true, lerp: 0.075, wheelMultiplier: 0.9 });
 
       // Reveal the floating button once #top is a full viewport behind us.
       // IntersectionObserver instead of a scroll listener: no per-frame work.
