@@ -90,15 +90,31 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         });
       };
 
-      const projectObserver = new IntersectionObserver(
-        (entries) => {
-          const activeEntry = entries.find((entry) => entry.isIntersecting);
-          if (activeEntry) activateProject(activeEntry.target as HTMLElement);
-        },
-        { rootMargin: '-49% 0px -49%', threshold: 0 },
-      );
+      const projectList = document.querySelector<HTMLElement>('[data-project-sequence] .projects');
+      let projectFrame = 0;
 
-      projectPanels.forEach((project) => projectObserver.observe(project));
+      const updateActiveProject = () => {
+        projectFrame = 0;
+        if (!projectList || !projectPanels.length) return;
+
+        const listTop = projectList.getBoundingClientRect().top + window.scrollY;
+        const viewportFocus = window.scrollY + window.innerHeight / 2;
+        let activeProject = projectPanels[0];
+
+        projectPanels.forEach((project) => {
+          if (listTop + project.offsetTop <= viewportFocus) activeProject = project;
+        });
+
+        activateProject(activeProject);
+      };
+
+      const scheduleProjectUpdate = () => {
+        if (!projectFrame) projectFrame = requestAnimationFrame(updateActiveProject);
+      };
+
+      addEventListener('scroll', scheduleProjectUpdate, { passive: true });
+      addEventListener('resize', scheduleProjectUpdate);
+      updateActiveProject();
     </script>
 
     <section class="section shell" id="about" aria-labelledby="about-title">
@@ -126,8 +142,9 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
               <h4>Backend Engineer</h4>
               <p>Himalayan Guardian Nepal · Kathmandu</p>
               <p>
-                Java and Spring Boot services backed by PostgreSQL. System design, REST API
-                architecture, Docker images, Nginx, and deployment pipelines.
+                Spring Boot services for trip management, insurance checkout, and rescue workflows.
+                PostgreSQL/PostGIS and Redis, RabbitMQ jobs, WebSocket tracking, and containerized
+                CI/CD.
               </p>
             </div>
           </article>
@@ -137,19 +154,19 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
               <h4>Full-Stack Developer Intern</h4>
               <p>Neoyaan Ltd · Kathmandu</p>
               <p>
-                Production features with Next.js, Node and Express, and PostgreSQL. API integration,
-                Docker, and Nginx work needed to get changes live.
+                Next.js, Node.js, Express, and PostgreSQL features across more than five business
+                workflows, followed through Docker deployment.
               </p>
             </div>
           </article>
           <article>
-            <p class="date">Apr 2025</p>
+            <p class="date">Apr 2025 to Jun 2025</p>
             <div>
               <h4>Java Developer Intern</h4>
               <p>InnoByte Services · Remote, India</p>
               <p>
-                Full-stack application using Spring Boot, MySQL, and Next.js, including REST APIs
-                and authentication modules.
+                Spring Boot, MySQL, and Next.js application with more than ten REST endpoints and
+                JWT authentication.
               </p>
             </div>
           </article>
@@ -162,7 +179,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           <p>The tools I currently reach for.</p>
           <a
             class="text-link working-set-resume"
-            href="https://www.subashsdhami.com.np/assets/Subash_Singh_Dhami_Resume.pdf"
+            href="/resume/subash-singh-dhami.pdf"
             target="_blank"
             rel="noreferrer">Open résumé ↗</a
           >

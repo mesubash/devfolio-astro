@@ -11,7 +11,9 @@ const projects = defineCollection({
     description: z.string(),
     result: z.string(),
     href: z.url(),
+    sourceHref: z.url().optional(),
     stack: z.array(z.string()).min(1),
+    details: z.array(z.string()).min(2).max(4),
   }),
 });
 

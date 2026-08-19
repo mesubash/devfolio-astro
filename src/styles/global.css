@@ -406,7 +406,21 @@ textarea:focus-visible {
   min-height: 5.25rem;
   align-items: center;
   justify-content: center;
+  margin: 0;
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin: 0.35rem 0 -0.6rem -0.8rem;
+}
+
+.project-source {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
 }
 
 .project-visit {
@@ -472,6 +486,21 @@ textarea:focus-visible {
   color: var(--muted);
   font-size: 0.84rem;
   line-height: 1.65;
+}
+
+.project-details {
+  grid-column: 2;
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.5rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.project-details li {
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .display-copy {
@@ -1115,16 +1144,25 @@ textarea:focus-visible {
   }
 
   .projects-scroll .projects {
+    position: relative;
     border-top: 0;
   }
 
   .project {
+    position: sticky;
+    z-index: var(--project-order);
+    top: 0;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 1.5rem;
+    height: 100svh;
     min-height: 100svh;
     align-content: center;
     align-items: start;
+    overflow: hidden;
     padding: clamp(4rem, 7vw, 8rem) clamp(2.5rem, 5vw, 6rem);
+    background: var(--bg);
+    transform: translateY(1rem);
+    transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .project-index {
@@ -1146,26 +1184,29 @@ textarea:focus-visible {
 
   .project-description {
     grid-column: 6 / 10;
+    font-size: clamp(1.05rem, 1.25vw, 1.35rem);
   }
 
   .project-stack {
     grid-column: 10 / 13;
   }
 
-  .project-name,
-  .project-description,
-  .project-stack {
-    opacity: 0.42;
-    transform: translateY(2.5rem);
-    transition:
-      opacity 480ms ease,
-      transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  .project-description p + p {
+    font-size: clamp(0.9rem, 1vw, 1.05rem);
   }
 
-  .project.is-active .project-name,
-  .project.is-active .project-description,
-  .project.is-active .project-stack {
-    opacity: 1;
+  .project-details {
+    grid-column: 1 / 13;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.5rem;
+    margin-top: clamp(3rem, 7vh, 5rem);
+  }
+
+  .project-details li {
+    font-size: 0.82rem;
+  }
+
+  .project.is-active {
     transform: translateY(0);
   }
 
@@ -1244,9 +1285,7 @@ textarea:focus-visible {
   }
 
   .project-counter-numbers span,
-  .project-name,
-  .project-description,
-  .project-stack {
+  .project {
     transition: none;
   }
 }

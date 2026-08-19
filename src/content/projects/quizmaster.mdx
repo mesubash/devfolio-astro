@@ -1,13 +1,20 @@
 ---
-order: 2
+order: 5
 title: QuizMaster
-subtitle: Full-stack quiz platform
-description: Spring Boot backend with token authentication, a Next.js frontend, real-time scoring, and an admin surface for quiz management.
-result: Working sign-in, scoring, and content-management flows.
+subtitle: Learning and quiz platform
+description: A Spring Boot and Next.js application for creating and attempting quizzes, with JWT authentication, role-based administration, timed attempts, and automatic scoring.
+result: MySQL stores quiz and user data. Redis handles token state, while dashboards expose attempt history and performance analytics.
 href: https://quizapp.subashsdhami.com.np/
+sourceHref: https://github.com/mesubash/Quiz-App
 stack:
   - Spring Boot
   - Next.js
-  - PostgreSQL
-  - Auth
+  - MySQL
+  - Redis
+  - JWT
+details:
+  - Timed quiz attempts
+  - Automatic scoring
+  - Role-based administration
+  - Performance history
 ---

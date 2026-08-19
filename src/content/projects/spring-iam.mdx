@@ -1,0 +1,19 @@
+---
+order: 2
+title: Spring IAM
+subtitle: Identity and access service
+description: A reusable authentication and authorization service with RBAC, ABAC policies, hierarchical scopes, explicit denies, and per-resource grants.
+result: RS256 access tokens are verified through JWKS. Refresh-token rotation, reuse detection, Redis-cached decisions, and partitioned audits cover the failure paths.
+href: https://github.com/mesubash/spring-iam
+stack:
+  - Spring Boot 4
+  - Java 21
+  - PostgreSQL
+  - Redis
+  - Flyway
+details:
+  - Password and Google OAuth2 login
+  - Deny-overrides policy decisions
+  - Per-device session revocation
+  - Immutable authorization audits
+---
