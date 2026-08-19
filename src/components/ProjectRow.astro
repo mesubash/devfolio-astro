@@ -55,11 +55,20 @@ const { order, title, subtitle, description, result, href, sourceHref, stack, de
     const content = zone.querySelector<HTMLElement>('[data-magnetic-content]');
     if (!link || !content) return;
 
+    const PROPS = [
+      '--magnetic-x',
+      '--magnetic-y',
+      '--magnetic-angle',
+      '--magnetic-stretch',
+      '--magnetic-squash',
+    ];
+
     const reset = () => {
-      link.style.removeProperty('--magnetic-x');
-      link.style.removeProperty('--magnetic-y');
+      PROPS.forEach((prop) => link.style.removeProperty(prop));
       content.style.removeProperty('--magnetic-label-x');
       content.style.removeProperty('--magnetic-label-y');
+      content.style.removeProperty('--magnetic-label-angle');
+      content.style.removeProperty('--magnetic-label-relax');
     };
 
     zone.addEventListener('pointermove', (event) => {
@@ -67,10 +76,25 @@ const { order, title, subtitle, description, result, href, sourceHref, stack, de
       const bounds = zone.getBoundingClientRect();
       const offsetX = event.clientX - bounds.left - bounds.width / 2;
       const offsetY = event.clientY - bounds.top - bounds.height / 2;
-      link.style.setProperty('--magnetic-x', `${offsetX * 0.28}px`);
-      link.style.setProperty('--magnetic-y', `${offsetY * 0.28}px`);
-      content.style.setProperty('--magnetic-label-x', `${offsetX * 0.12}px`);
-      content.style.setProperty('--magnetic-label-y', `${offsetY * 0.12}px`);
+
+      // How far the pointer has pulled, as a 0..1 share of the zone's radius.
+      const reach = Math.min(1, Math.hypot(offsetX, offsetY) / (Math.min(bounds.width, bounds.height) / 2));
+      // Stretch along the pull, squash across it — squash-and-stretch, so the
+      // pill reads as elastic rather than a rigid box being dragged.
+      const stretch = reach * 0.16;
+      const angle = (Math.atan2(offsetY, offsetX) * 180) / Math.PI;
+
+      link.style.setProperty('--magnetic-x', `${offsetX * 0.38}px`);
+      link.style.setProperty('--magnetic-y', `${offsetY * 0.38}px`);
+      link.style.setProperty('--magnetic-angle', `${angle}deg`);
+      link.style.setProperty('--magnetic-stretch', String(1 + stretch));
+      link.style.setProperty('--magnetic-squash', String(1 - stretch * 0.55));
+
+      content.style.setProperty('--magnetic-label-x', `${offsetX * 0.14}px`);
+      content.style.setProperty('--magnetic-label-y', `${offsetY * 0.14}px`);
+      // Undo most of the pill's distortion on the label so the words stay legible.
+      content.style.setProperty('--magnetic-label-angle', `${angle}deg`);
+      content.style.setProperty('--magnetic-label-relax', String(1 - stretch * 0.7));
     });
 
     zone.addEventListener('pointerleave', reset);
