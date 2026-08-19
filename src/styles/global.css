@@ -115,13 +115,17 @@ textarea:focus-visible {
   justify-content: space-between;
 }
 
-.site-header .theme-toggle {
+.header-actions {
   grid-column: 2;
   grid-row: 1;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
   justify-self: end;
 }
 
 .site-header nav a,
+.header-resume,
 .theme-toggle,
 .text-link,
 .footer-links a,
@@ -134,12 +138,18 @@ textarea:focus-visible {
 
 .site-header nav a:hover,
 .site-header nav a[aria-current="page"],
+.header-resume:hover,
 .theme-toggle:hover,
 .text-link:hover,
 .footer-links a:hover,
 .large-link:hover,
 .hero-link:hover {
   text-decoration-color: currentColor;
+}
+
+.header-resume {
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 
 .theme-toggle {
@@ -482,6 +492,11 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
+.working-set-resume {
+  display: inline-block;
+  margin-top: 1.5rem;
+}
+
 .working-set dl {
   margin-top: 2rem;
   border-top: 1px solid var(--rule);
@@ -683,7 +698,7 @@ textarea:focus-visible {
     gap: clamp(1.5rem, 4vw, 3.25rem);
   }
 
-  .site-header .theme-toggle {
+  .header-actions {
     grid-column: auto;
     grid-row: auto;
   }

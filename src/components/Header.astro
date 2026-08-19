@@ -12,5 +12,13 @@ const onContactPage = Astro.url.pathname.startsWith('/contact');
     <a href="https://blog.subashsdhami.com.np" target="_blank" rel="noreferrer">Blog ↗</a>
     <a href="/contact/" aria-current={onContactPage ? 'page' : undefined}>Contact</a>
   </nav>
-  <ThemeToggle />
+  <div class="header-actions">
+    <a
+      class="header-resume"
+      href="https://www.subashsdhami.com.np/assets/Subash_Singh_Dhami_Resume.pdf"
+      target="_blank"
+      rel="noreferrer">Résumé ↗</a
+    >
+    <ThemeToggle />
+  </div>
 </header>
