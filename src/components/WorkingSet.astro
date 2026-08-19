@@ -1,87 +1,34 @@
 ---
 const tools = [
-  { name: 'Java', group: 'Backend', icon: 'java', x: 8, y: 13, r: -4 },
-  { name: 'Spring Boot', group: 'Backend', icon: 'spring', x: 31, y: 7, r: 2 },
-  { name: 'PostgreSQL', group: 'Data', icon: 'database', x: 57, y: 12, r: -2 },
-  { name: 'Redis', group: 'Data', icon: 'layers', x: 83, y: 8, r: 4 },
-  { name: 'RabbitMQ', group: 'Messaging', icon: 'message', x: 17, y: 39, r: 3 },
-  { name: 'Docker', group: 'Runtime', icon: 'containers', x: 43, y: 34, r: -4 },
-  { name: 'Nginx', group: 'Runtime', icon: 'hexagon', x: 72, y: 38, r: 2 },
-  { name: 'AWS', group: 'Cloud', icon: 'cloud', x: 7, y: 67, r: -3 },
-  { name: 'Flutter', group: 'Mobile', icon: 'flutter', x: 31, y: 63, r: 3 },
-  { name: 'React', group: 'Frontend', icon: 'react', x: 59, y: 69, r: -3 },
-  { name: 'Next.js', group: 'Frontend', icon: 'next', x: 84, y: 62, r: 2 },
-  { name: 'TypeScript', group: 'Language', icon: 'typescript', x: 18, y: 89, r: -2 },
-  { name: 'Python', group: 'Language', icon: 'python', x: 49, y: 91, r: 3 },
-  { name: 'TensorFlow', group: 'Data and ML', icon: 'tensorflow', x: 78, y: 87, r: -2 },
+  { name: 'Java', group: 'Backend', file: 'java.svg', x: 9, y: 16, r: -5, size: 1.5, main: true },
+  { name: 'Spring Boot', group: 'Backend', file: 'springboot.svg', x: 35, y: 10, r: 2, size: 1.55, main: true, invert: true },
+  { name: 'PostgreSQL', group: 'Data', file: 'postgresql.svg', x: 63, y: 17, r: -2, size: 1.4, main: true, invert: true },
+  { name: 'Redis', group: 'Data', file: 'redis.svg', x: 89, y: 11, r: 4, size: 1.35, main: true },
+  { name: 'RabbitMQ', group: 'Messaging', file: 'rabbitmq.svg', x: 18, y: 47, r: 3, size: 1.4, main: true },
+  { name: 'Docker', group: 'Runtime', file: 'docker.svg', x: 48, y: 42, r: -4, size: 1.35, main: true },
+  { name: 'Nginx', group: 'Runtime', file: 'nginx.svg', x: 78, y: 47, r: 2, size: 1.3, main: true },
+  { name: 'VPS', group: 'Infrastructure', file: 'vps.svg', x: 7, y: 78, r: -3, size: 0.82 },
+  { name: 'Flutter', group: 'Mobile', file: 'flutter.svg', x: 29, y: 72, r: 3, size: 0.95 },
+  { name: 'React', group: 'Frontend', file: 'react.svg', x: 54, y: 81, r: -3, size: 0.85 },
+  { name: 'Next.js', group: 'Frontend', file: 'nextjs.svg', x: 77, y: 70, r: 2, size: 0.95, invert: true },
+  { name: 'TypeScript', group: 'Language', file: 'typescript.svg', x: 22, y: 89, r: -2, size: 0.85, low: true },
+  { name: 'Python', group: 'Language', file: 'python.svg', x: 53, y: 91, r: 3, size: 0.9, low: true },
+  { name: 'Angular', group: 'Frontend', file: 'angular.svg', x: 88, y: 87, r: -2, size: 0.9, low: true },
 ];
 ---
-
-<svg class="stack-symbols" aria-hidden="true">
-  <defs>
-    <symbol id="stack-java" viewBox="0 0 48 48">
-      <path d="M18 35c-8 2-4 6 6 6s16-3 8-6M16 30h18l-2 6H18zM23 27c-6-5 7-7 1-13M28 25c9-6-4-7 4-15" />
-    </symbol>
-    <symbol id="stack-spring" viewBox="0 0 48 48">
-      <path d="M39 9C19 9 8 19 9 34c8 4 22 3 28-7 4-7 2-14 2-18ZM13 35c5-9 11-14 23-20M16 29c5 0 9 2 13 6" />
-    </symbol>
-    <symbol id="stack-database" viewBox="0 0 48 48">
-      <ellipse cx="24" cy="11" rx="15" ry="6" />
-      <path d="M9 11v13c0 3 7 6 15 6s15-3 15-6V11M9 24v13c0 3 7 6 15 6s15-3 15-6V24" />
-    </symbol>
-    <symbol id="stack-layers" viewBox="0 0 48 48">
-      <path d="m24 7 17 9-17 9-17-9 17-9ZM8 24l16 8 16-8M8 32l16 8 16-8" />
-    </symbol>
-    <symbol id="stack-message" viewBox="0 0 48 48">
-      <path d="M7 9h34v25H20l-9 7v-7H7zM14 17h20M14 24h14" />
-    </symbol>
-    <symbol id="stack-containers" viewBox="0 0 48 48">
-      <path d="M5 28h29c0 8-5 13-14 13S7 36 5 28ZM9 21h7v7H9zM18 21h7v7h-7zM27 21h7v7h-7zM18 12h7v7h-7zM27 12h7v7h-7zM35 25c3-4 6-3 8-1" />
-    </symbol>
-    <symbol id="stack-hexagon" viewBox="0 0 48 48">
-      <path d="m24 5 17 10v19L24 44 7 34V15L24 5Z" />
-      <path d="M16 33V15l16 18V15" />
-    </symbol>
-    <symbol id="stack-cloud" viewBox="0 0 48 48">
-      <path d="M12 34h25a8 8 0 0 0 0-16 13 13 0 0 0-25-1 9 9 0 0 0 0 17ZM14 39c8 4 17 4 25 0" />
-    </symbol>
-    <symbol id="stack-flutter" viewBox="0 0 48 48">
-      <path d="m29 5-20 20 8 8L45 5H29ZM25 33l8-8 12 12-8 8-12-12ZM21 37l8 8" />
-    </symbol>
-    <symbol id="stack-react" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="3" />
-      <ellipse cx="24" cy="24" rx="20" ry="8" />
-      <ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)" />
-      <ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)" />
-    </symbol>
-    <symbol id="stack-next" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="20" />
-      <path d="M15 34V14l18 22V14M31 30l10 10" />
-    </symbol>
-    <symbol id="stack-typescript" viewBox="0 0 48 48">
-      <rect x="5" y="5" width="38" height="38" rx="2" />
-      <path d="M11 18h19M20 18v20M29 34c4 5 12 2 10-3-2-4-10-2-10-8 0-5 8-7 12-2" />
-    </symbol>
-    <symbol id="stack-python" viewBox="0 0 48 48">
-      <path d="M24 5c-9 0-11 4-11 10v6h20v4H15C8 25 5 29 5 36s4 8 10 8h5v-7c0-6 4-10 11-10h12V15c0-7-5-10-12-10h-7ZM28 43c9 0 11-4 11-10v-4M20 13h.1M32 35h.1" />
-    </symbol>
-    <symbol id="stack-tensorflow" viewBox="0 0 48 48">
-      <path d="m8 15 16-9 16 9-8 5-8-4-8 4-8-5ZM24 16v27M13 24l11 6 11-6M13 24v10l6 4M35 24v10l-6 4" />
-    </symbol>
-  </defs>
-</svg>
 
 <div class="stack-stage" data-stack-stage>
   {tools.map((tool) => (
     <figure
       class="stack-mark"
-      style={`--x:${tool.x}%;--y:${tool.y}%;--r:${tool.r}deg`}
+      style={`--x:${tool.x}%;--y:${tool.y}%;--r:${tool.r}deg;--logo-size:${tool.size ?? 1}`}
+      data-main={tool.main ? '' : undefined}
+      data-invert={tool.invert ? '' : undefined}
+      data-low={tool.low ? '' : undefined}
       tabindex="0"
       aria-label={`${tool.name}, ${tool.group}`}
     >
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <use href={`#stack-${tool.icon}`}></use>
-      </svg>
+      <img src={`/stack/${tool.file}`} alt="" loading="lazy" decoding="async" />
       <figcaption>
         <strong>{tool.name}</strong>
         <span>{tool.group}</span>
@@ -110,8 +57,8 @@ const tools = [
 
       marks.forEach((mark) => {
         const distance = Math.hypot(x - mark.offsetLeft, y - mark.offsetTop);
-        const proximity = Math.max(0, 1 - distance / 170);
-        mark.style.setProperty('--scale', String(1 + proximity * 0.9));
+        const proximity = Math.max(0, 1 - distance / 150);
+        mark.style.setProperty('--scale', String(1 + proximity * 0.35));
       });
     });
   });

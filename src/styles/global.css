@@ -510,13 +510,6 @@ textarea:focus-visible {
   margin-top: 1.5rem;
 }
 
-.stack-symbols {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 .stack-stage {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -540,14 +533,24 @@ textarea:focus-visible {
   border-right: 1px solid var(--rule);
 }
 
-.stack-mark > svg {
-  width: 3rem;
-  height: 3rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
+.stack-mark > img {
+  width: 3.1rem;
+  height: 3.1rem;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.78;
+  transform: scale(var(--logo-size));
+  transition:
+    filter 180ms ease,
+    opacity 180ms ease;
+}
+
+:root[data-theme="dark"] .stack-mark[data-invert] > img {
+  filter: grayscale(1) invert(1);
+}
+
+.stack-mark[data-main] > img {
+  opacity: 0.95;
 }
 
 .stack-mark figcaption {
@@ -819,7 +822,7 @@ textarea:focus-visible {
   .stack-stage {
     position: relative;
     display: block;
-    height: 34rem;
+    height: 30rem;
     margin-top: 0;
     border-bottom: 1px solid var(--rule);
   }
@@ -830,7 +833,7 @@ textarea:focus-visible {
     z-index: 1;
     top: var(--y);
     left: var(--x);
-    width: 4rem;
+    width: 6rem;
     min-height: 0;
     border: 0;
     transform: translate(-50%, -50%) rotate(var(--r)) scale(var(--scale));
@@ -842,9 +845,9 @@ textarea:focus-visible {
     border: 0;
   }
 
-  .stack-mark > svg {
-    width: 2.8rem;
-    height: 2.8rem;
+  .stack-mark > img {
+    width: 3.1rem;
+    height: 3.1rem;
   }
 
   .stack-mark figcaption {
@@ -864,6 +867,12 @@ textarea:focus-visible {
       transform 160ms ease;
   }
 
+  .stack-mark[data-low] figcaption {
+    top: auto;
+    bottom: calc(100% + 0.65rem);
+    transform: translate(-50%, -0.35rem);
+  }
+
   .stack-mark figcaption span {
     color: color-mix(in srgb, var(--bg), transparent 22%);
   }
@@ -871,6 +880,17 @@ textarea:focus-visible {
   .stack-mark:hover,
   .stack-mark:focus-visible {
     z-index: 3;
+  }
+
+  .stack-mark:hover > img,
+  .stack-mark:focus-visible > img {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+
+  :root[data-theme="dark"] .stack-mark[data-invert]:hover > img,
+  :root[data-theme="dark"] .stack-mark[data-invert]:focus-visible > img {
+    filter: grayscale(1) invert(1);
   }
 
   .stack-mark:hover figcaption,
@@ -1074,7 +1094,8 @@ textarea:focus-visible {
   }
 
   .stack-mark,
-  .stack-mark figcaption {
+  .stack-mark figcaption,
+  .stack-mark > img {
     transition: none;
   }
 }
