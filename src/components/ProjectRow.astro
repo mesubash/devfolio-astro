@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { project, featured = false } = Astro.props;
-const { order, title, subtitle, description, stack } = project.data;
+const { order, title, subtitle, description, result, href, stack } = project.data;
 ---
 
 <article class:list={['project', { 'project--featured': featured }]}>
@@ -15,7 +15,11 @@ const { order, title, subtitle, description, stack } = project.data;
   <div class="project-name">
     <h3>{title}</h3>
     <p>{subtitle}</p>
+    <a class="project-visit" href={href} target="_blank" rel="noreferrer">Visit project ↗</a>
   </div>
-  <p class="project-description">{description}</p>
+  <div class="project-description">
+    <p>{description}</p>
+    <p>{result}</p>
+  </div>
   <p class="project-stack">{stack.join(' · ')}</p>
 </article>

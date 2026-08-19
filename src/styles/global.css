@@ -110,8 +110,15 @@ textarea:focus-visible {
 
 .site-header nav {
   grid-column: 1 / -1;
+  grid-row: 2;
   display: flex;
   justify-content: space-between;
+}
+
+.site-header .theme-toggle {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
 }
 
 .site-header nav a,
@@ -137,20 +144,58 @@ textarea:focus-visible {
 
 .theme-toggle {
   display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
   align-items: center;
-  gap: 0.55rem;
+  justify-content: center;
   margin: 0;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
   background: none;
   color: inherit;
   cursor: pointer;
 }
 
-.toggle-rule {
-  width: 1.25rem;
-  height: 1px;
-  background: currentColor;
+.theme-toggle svg {
+  width: 1.45rem;
+  height: 1.45rem;
+  overflow: visible;
+  transition: transform 180ms ease;
+}
+
+.theme-rays {
+  transform-origin: center;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.theme-disc {
+  fill: currentColor;
+}
+
+.theme-cutout {
+  fill: var(--bg);
+  transform: translate(12px, -12px);
+  transition: transform 180ms ease;
+}
+
+:root[data-theme="dark"] .theme-rays {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.65);
+}
+
+:root[data-theme="dark"] .theme-cutout {
+  transform: translate(4px, -4px);
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(18deg);
 }
 
 .hero {
@@ -323,6 +368,16 @@ textarea:focus-visible {
   font-size: 0.9rem;
 }
 
+.project-visit {
+  display: inline-block;
+  margin-top: 1rem;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .project-description,
 .project-stack {
   grid-column: 2;
@@ -330,6 +385,12 @@ textarea:focus-visible {
 
 .project-description {
   font-size: 1.05rem;
+}
+
+.project-description p + p {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .project-stack {
@@ -366,7 +427,7 @@ textarea:focus-visible {
 }
 
 .experience > h3,
-.education h3 {
+.working-set h3 {
   margin: 0;
   font-size: clamp(2.5rem, 10vw, 4rem);
   font-weight: 600;
@@ -386,7 +447,10 @@ textarea:focus-visible {
 
 .experience p,
 .experience h4,
-.education p {
+.working-set p,
+.working-set dl,
+.working-set dt,
+.working-set dd {
   margin: 0;
 }
 
@@ -407,26 +471,35 @@ textarea:focus-visible {
   font-size: 0.86rem;
 }
 
-.education {
+.working-set {
   margin-top: 5rem;
   border-top: 1px solid var(--rule);
   padding-top: 2rem;
 }
 
-.education div {
-  margin-top: 1.75rem;
+.working-set header > p {
+  margin-top: 0.75rem;
+  color: var(--muted);
 }
 
-.education div p:first-child {
-  font-size: 1.8rem;
+.working-set dl {
+  margin-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.working-set dl > div {
+  border-bottom: 1px solid var(--rule);
+  padding-block: 1.25rem;
+}
+
+.working-set dt {
   font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.2;
 }
 
-.education div p:last-child {
+.working-set dd {
   margin-top: 0.5rem;
   color: var(--muted);
+  line-height: 1.65;
 }
 
 .home-contact-copy {
@@ -606,7 +679,13 @@ textarea:focus-visible {
 
   .site-header nav {
     grid-column: auto;
+    grid-row: auto;
     gap: clamp(1.5rem, 4vw, 3.25rem);
+  }
+
+  .site-header .theme-toggle {
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .hero {
@@ -662,13 +741,13 @@ textarea:focus-visible {
     margin-top: 0;
   }
 
-  .education {
+  .working-set {
     display: grid;
     grid-template-columns: minmax(14rem, 0.8fr) 2fr;
     gap: 2rem;
   }
 
-  .education div {
+  .working-set dl {
     margin-top: 0;
   }
 
@@ -799,18 +878,18 @@ textarea:focus-visible {
     margin-top: 0;
   }
 
-  .education {
+  .working-set {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 1.5rem;
     margin-top: 7rem;
   }
 
-  .education h3 {
+  .working-set header {
     grid-column: 1 / 4;
   }
 
-  .education div {
-    grid-column: 4 / 9;
+  .working-set dl {
+    grid-column: 4 / 13;
   }
 
   .home-contact-copy {
@@ -842,5 +921,11 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .theme-toggle svg,
+  .theme-rays,
+  .theme-cutout {
+    transition: none;
   }
 }

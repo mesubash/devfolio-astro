@@ -9,6 +9,8 @@ const projects = defineCollection({
     title: z.string(),
     subtitle: z.string(),
     description: z.string(),
+    result: z.string(),
+    href: z.url(),
     stack: z.array(z.string()).min(1),
   }),
 });

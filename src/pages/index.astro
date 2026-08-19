@@ -10,7 +10,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
 <BaseLayout
   title="Subash Singh Dhami | Backend Software Engineer"
-  description="Subash Singh Dhami is a backend software engineer in Kathmandu working with Java, Spring Boot, PostgreSQL, and Redis."
+  description="Subash Singh Dhami is a software engineer in Kathmandu building Java and Spring Boot services, with Flutter and React when the work crosses the API."
 >
   <div id="top"></div>
   <Header />
@@ -25,8 +25,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
       <div class="hero-intro">
         <p>
-          I design and ship Java services for bookings, access control, payments, and live trip
-          updates.
+          I build backend systems in Java and Spring Boot, then reach for Flutter or React when the
+          work crosses the API.
         </p>
         <p class="hero-location">Kathmandu, Nepal</p>
         <a class="hero-link" href="#work">Selected work ↓</a>
@@ -37,8 +37,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         <p>Backend software engineer</p>
       </div>
 
-      <div class="hero-count" aria-label="Three selected systems">
-        <span>03</span>
+      <div class="hero-count" aria-label="Five selected projects">
+        <span>05</span>
         <p>Selected systems</p>
       </div>
     </section>
@@ -62,11 +62,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
       <div class="about-layout">
         <div class="about-copy">
-          <p class="display-copy">I build the parts people notice only when they fail.</p>
+          <p class="display-copy">I build the parts software users are not supposed to notice.</p>
           <p>
-            Most days I am in Java, Spring Boot, and PostgreSQL. I like small interfaces. I prefer a
-            boring schema to a clever one. Logs should answer the first question without a second
-            deploy.
+            Queues, indexes, migrations, and services that need to stay understandable after
+            deployment. Most days I am in Java, Spring Boot, and PostgreSQL. I like small
+            interfaces, boring relational schemas, and logs that answer the first question.
           </p>
           <div class="about-accent" aria-hidden="true"></div>
         </div>
@@ -78,7 +78,10 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
             <div>
               <h4>Backend Engineer</h4>
               <p>Himalayan Guardian Nepal · Kathmandu</p>
-              <p>Java and Spring Boot services, REST APIs, PostgreSQL, Docker, and deployment.</p>
+              <p>
+                Java and Spring Boot services backed by PostgreSQL. System design, REST API
+                architecture, Docker images, Nginx, and deployment pipelines.
+              </p>
             </div>
           </article>
           <article>
@@ -86,26 +89,53 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
             <div>
               <h4>Full-Stack Developer Intern</h4>
               <p>Neoyaan Ltd · Kathmandu</p>
-              <p>Next.js, Node and Express, PostgreSQL, and production feature work.</p>
+              <p>
+                Production features with Next.js, Node and Express, and PostgreSQL. API integration,
+                Docker, and Nginx work needed to get changes live.
+              </p>
             </div>
           </article>
           <article>
-            <p class="date">Apr 2025 to Jun 2025</p>
+            <p class="date">Apr 2025</p>
             <div>
               <h4>Java Developer Intern</h4>
-              <p>InnoByte Services · Remote</p>
-              <p>Spring Boot, MySQL, Next.js, REST APIs, and authentication.</p>
+              <p>InnoByte Services · Remote, India</p>
+              <p>
+                Full-stack application using Spring Boot, MySQL, and Next.js, including REST APIs
+                and authentication modules.
+              </p>
             </div>
           </article>
         </div>
       </div>
 
-      <div class="education">
-        <h3>Education</h3>
-        <div>
-          <p>B.E. Software Engineering</p>
-          <p>Pokhara University · Expected September 2026</p>
-        </div>
+      <div class="working-set">
+        <header>
+          <h3>Working set</h3>
+          <p>The tools I currently reach for.</p>
+        </header>
+        <dl>
+          <div>
+            <dt>Backend and APIs</dt>
+            <dd>Java · Spring Boot · Node.js · Express · FastAPI · REST APIs</dd>
+          </div>
+          <div>
+            <dt>Data and messaging</dt>
+            <dd>PostgreSQL · MySQL · MongoDB · Redis · RabbitMQ</dd>
+          </div>
+          <div>
+            <dt>Mobile and frontend</dt>
+            <dd>Flutter · React · Next.js · Tailwind CSS</dd>
+          </div>
+          <div>
+            <dt>Runtime</dt>
+            <dd>Docker · AWS · Nginx · Linux · VPS · Git · CI/CD</dd>
+          </div>
+          <div>
+            <dt>Data and ML</dt>
+            <dd>Python · TensorFlow · scikit-learn · Pandas · NumPy</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
