@@ -8,20 +8,90 @@
   </svg>
 </button>
 
+<svg
+  class="theme-wipe"
+  viewBox="0 0 100 100"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  data-theme-wipe
+>
+  <path data-wipe-back></path>
+  <path data-wipe-front></path>
+</svg>
+
 <script>
   const root = document.documentElement;
   const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const wipe = document.querySelector<SVGSVGElement>('[data-theme-wipe]');
+  const wipeBack = wipe?.querySelector<SVGPathElement>('[data-wipe-back]');
+  const wipeFront = wipe?.querySelector<SVGPathElement>('[data-wipe-front]');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   const syncTheme = (theme: 'light' | 'dark') => {
     root.dataset.theme = theme;
     localStorage.theme = theme;
     toggle?.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
     if (themeMeta) themeMeta.content = theme === 'dark' ? '#272c30' : '#ffffff';
   };
 
-  toggle?.addEventListener('click', () =>
-    syncTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'),
-  );
+  const ease = (value: number) =>
+    value < 0.5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2;
+
+  const wavePath = (progress: number, leaving: boolean, offset: number) => {
+    const points = Array.from({ length: 8 }, (_, index) => {
+      if (progress === 1) return 100;
+      const delay = ((index * 37) % 7) / 32;
+      const local = Math.min(1, Math.max(0, progress * 1.22 - delay - offset));
+      const position = ease(local) * 100;
+      return Math.min(100, Math.max(0, position + Math.sin(index * 1.7 + progress * 4) * 2.5));
+    });
+    let path = leaving ? `M 0 ${points[0]} C` : `M 0 0 V ${points[0]} C`;
+
+    for (let index = 0; index < points.length - 1; index++) {
+      const x = ((index + 1) / (points.length - 1)) * 100;
+      const controlX = x - 50 / (points.length - 1);
+      path += ` ${controlX} ${points[index]} ${controlX} ${points[index + 1]} ${x} ${points[index + 1]}`;
+    }
+
+    return path + (leaving ? ' V 100 H 0 Z' : ' V 0 H 0 Z');
+  };
+
+  const animateWipe = (leaving: boolean) =>
+    new Promise<void>((resolve) => {
+      const duration = 430;
+      const start = performance.now();
+
+      const frame = (now: number) => {
+        const progress = Math.min(1, (now - start) / duration);
+        wipeBack?.setAttribute('d', wavePath(progress, leaving, 0));
+        wipeFront?.setAttribute('d', wavePath(progress, leaving, 0.08));
+        if (progress < 1) requestAnimationFrame(frame);
+        else resolve();
+      };
+
+      requestAnimationFrame(frame);
+    });
+
+  toggle?.addEventListener('click', async () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    if (wipe?.classList.contains('is-active')) return;
+    if (!wipe || reduceMotion.matches) {
+      syncTheme(theme);
+      return;
+    }
+
+    wipeBack?.setAttribute('fill', theme === 'dark' ? '#d9dbdd' : '#3a4044');
+    wipeFront?.setAttribute('fill', theme === 'dark' ? '#272c30' : '#ffffff');
+    wipe.classList.add('is-active');
+    toggle.setAttribute('aria-busy', 'true');
+    await animateWipe(false);
+    syncTheme(theme);
+    await animateWipe(true);
+    wipe.classList.remove('is-active');
+    toggle.removeAttribute('aria-busy');
+  });
+
   syncTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
 </script>
