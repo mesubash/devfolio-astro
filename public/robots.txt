@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://subashsdhami.com.np/sitemap.xml
