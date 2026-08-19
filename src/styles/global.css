@@ -839,6 +839,12 @@ textarea:focus-visible {
    flat fill, no shadow or radius. Bottom-left so it never fights the
    back-to-top button. Colours come from the theme tokens, so light and dark
    both work without a second rule. */
+/* The toggle only works once the module script runs, so keep the control out
+   of the page when scripts are off. The inline head script sets data-js. */
+html:not([data-js]) .theme-toggle {
+  display: none;
+}
+
 .toast {
   position: fixed;
   z-index: 30;
