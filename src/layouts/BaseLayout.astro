@@ -7,6 +7,26 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og-image.png', Astro.site).href;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Subash Singh Dhami',
+  jobTitle: 'Software Engineer',
+  url: Astro.site?.href,
+  image: ogImage,
+  email: 'mailto:subashdhamee@gmail.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'Kathmandu', addressCountry: 'NP' },
+  knowsAbout: ['Java', 'Spring Boot', 'PostgreSQL', 'Flutter', 'React'],
+  sameAs: [
+    'https://github.com/mesubash',
+    'https://www.linkedin.com/in/subashsdhami',
+    'https://x.com/subashdhamee',
+  ],
+};
 ---
 
 <!doctype html>
@@ -17,7 +37,31 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Subash Singh Dhami" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Subash Singh Dhami, software engineer in Kathmandu, Nepal"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:creator" content="@subashdhamee" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,6 +69,7 @@ const { title, description } = Astro.props;
       rel="stylesheet"
     />
     <title>{title}</title>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
     <script is:inline>
       const PORTFOLIO_THEME_STORAGE_KEY = '_ssd_pf_theme';
       const savedPortfolioTheme = localStorage.getItem(PORTFOLIO_THEME_STORAGE_KEY);
