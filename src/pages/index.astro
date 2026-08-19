@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -8,29 +9,34 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 
 <BaseLayout
-  title="Subash Singh Dhami — Backend Software Engineer"
-  description="Subash Singh Dhami is a backend software engineer in Kathmandu building reliable Java and Spring Boot systems."
+  title="Subash Singh Dhami | Backend Software Engineer"
+  description="Subash Singh Dhami is a backend software engineer in Kathmandu working with Java, Spring Boot, PostgreSQL, and Redis."
 >
+  <div id="top"></div>
   <Header />
 
   <main id="main">
-    <section class="hero shell" id="top" aria-labelledby="hero-title">
+    <section class="hero shell" aria-labelledby="hero-title">
       <h1 id="hero-title">
         <span>Subash</span>
         <span>Singh</span>
-        <span>Dhami</span>
+        <span>Dhami.</span>
       </h1>
 
-      <div class="hero-diagonal" aria-hidden="true"></div>
-      <p class="hero-role">Backend software engineer</p>
       <div class="hero-intro">
         <p>
-          I build the quiet infrastructure behind products—APIs, queues, data models, and
-          deployments that hold up in production.
+          I design and ship Java services for bookings, access control, payments, and live trip
+          updates.
         </p>
         <p class="hero-location">Kathmandu, Nepal</p>
         <a class="hero-link" href="#work">Selected work ↓</a>
       </div>
+
+      <div class="hero-detail" aria-hidden="true">
+        <span></span>
+        <p>Backend software engineer</p>
+      </div>
+
       <div class="hero-count" aria-label="Three selected systems">
         <span>03</span>
         <p>Selected systems</p>
@@ -56,11 +62,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
       <div class="about-layout">
         <div class="about-copy">
-          <p class="display-copy">I work on the invisible parts.</p>
+          <p class="display-copy">I build the parts people notice only when they fail.</p>
           <p>
-            Mostly Java and Spring Boot, mostly on systems where requests must land in the right
-            order and the database still needs to be there in the morning. I care about small
-            interfaces, clear data models, and software the next engineer can understand.
+            Most days I am in Java, Spring Boot, and PostgreSQL. I like small interfaces. I prefer a
+            boring schema to a clever one. Logs should answer the first question without a second
+            deploy.
           </p>
           <div class="about-accent" aria-hidden="true"></div>
         </div>
@@ -68,23 +74,23 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         <div class="experience">
           <h3>Experience</h3>
           <article>
-            <p class="date">Oct 2025 — Present</p>
+            <p class="date">Oct 2025 to present</p>
             <div>
               <h4>Backend Engineer</h4>
               <p>Himalayan Guardian Nepal · Kathmandu</p>
-              <p>Java / Spring Boot services, REST API architecture, PostgreSQL, Docker, and deployment.</p>
+              <p>Java and Spring Boot services, REST APIs, PostgreSQL, Docker, and deployment.</p>
             </div>
           </article>
           <article>
-            <p class="date">Jul 2025 — Oct 2025</p>
+            <p class="date">Jul 2025 to Oct 2025</p>
             <div>
               <h4>Full-Stack Developer Intern</h4>
               <p>Neoyaan Ltd · Kathmandu</p>
-              <p>Next.js, Node / Express, PostgreSQL, and production feature delivery.</p>
+              <p>Next.js, Node and Express, PostgreSQL, and production feature work.</p>
             </div>
           </article>
           <article>
-            <p class="date">Apr 2025 — Jun 2025</p>
+            <p class="date">Apr 2025 to Jun 2025</p>
             <div>
               <h4>Java Developer Intern</h4>
               <p>InnoByte Services · Remote</p>
@@ -103,32 +109,20 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       </div>
     </section>
 
-    <section class="section contact shell" id="contact" aria-labelledby="contact-title">
-      <header class="contact-rail">
+    <section class="section home-contact shell" aria-labelledby="contact-title">
+      <header class="section-heading">
+        <h2 id="contact-title">Write to me.</h2>
         <p>03 / Contact</p>
       </header>
-
-      <h2 id="contact-title">Have a system<br />to build?</h2>
-      <p class="contact-intro">
-        I’m always open to thoughtful engineering work, good questions, and conversations about
-        reliable software.
-      </p>
-
-      <a class="email" href="mailto:subashdhamee@gmail.com">subashdhamee@gmail.com</a>
-      <nav class="social-links" aria-label="Social links">
-        <a href="https://github.com/mesubash" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/subashsdhami" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a
-          href="https://www.subashsdhami.com.np/assets/Subash_Singh_Dhami_Resume.pdf"
-          target="_blank"
-          rel="noreferrer">Résumé</a
-        >
-      </nav>
+      <div class="home-contact-copy">
+        <p>
+          Tell me what you are building or what is stuck. I read every message. If I go quiet for a
+          week, send it again.
+        </p>
+        <a class="large-link" href="/contact/">Open contact page ↗</a>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer shell">
-    <p>Subash Singh Dhami · Kathmandu, Nepal</p>
-    <a class="text-link" href="#top">Back to top</a>
-  </footer>
+  <Footer />
 </BaseLayout>

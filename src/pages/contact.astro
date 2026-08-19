@@ -1,0 +1,70 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact Subash Singh Dhami"
+  description="Contact Subash Singh Dhami about backend engineering work, Java services, or software projects."
+>
+  <div id="top"></div>
+  <Header />
+
+  <main id="main">
+    <section class="contact-page shell" aria-labelledby="contact-page-title">
+      <header class="contact-page-heading">
+        <p class="eyebrow">Contact</p>
+        <h1 id="contact-page-title">Drop me a line.</h1>
+        <p>
+          Project idea, backend problem, job, or a plain hello. Send enough context for me to reply
+          usefully.
+        </p>
+      </header>
+
+      <form class="contact-form" data-contact-form>
+        <label>
+          <span>Your name</span>
+          <input name="name" type="text" autocomplete="name" required />
+        </label>
+        <label>
+          <span>Your email</span>
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea
+            name="message"
+            rows="5"
+            maxlength="1200"
+            placeholder="What should I know?"
+            required></textarea>
+        </label>
+        <div class="form-action">
+          <button type="submit">Open in email</button>
+          <p>This opens your email app. Nothing is stored on this site.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const name = String(data.get('name')).trim();
+      const email = String(data.get('email')).trim();
+      const message = String(data.get('message')).trim();
+      const subject = encodeURIComponent(`Portfolio message from ${name}`);
+      const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
+
+      window.location.href = `mailto:subashdhamee@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</BaseLayout>
