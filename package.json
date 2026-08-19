@@ -1,6 +1,6 @@
 {
   "name": "devfolio-astro",
-  "description": "Personal backend engineering portfolio built with Astro and Tailwind CSS.",
+  "description": "Personal software engineering portfolio built with Astro and Tailwind CSS.",
   "private": true,
   "type": "module",
   "engines": {

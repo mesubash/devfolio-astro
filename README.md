@@ -1,6 +1,6 @@
 # Devfolio Astro
 
-Personal portfolio for Subash Singh Dhami, a backend software engineer based in Kathmandu, Nepal.
+Personal portfolio for Subash Singh Dhami, a software engineer based in Kathmandu, Nepal.
 
 The site is intentionally static-first: Astro renders the portfolio to HTML, Tailwind provides the CSS toolchain, and a small native script handles the persistent color theme. Project content lives in a typed MDX collection.
 
