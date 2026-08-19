@@ -30,9 +30,10 @@ const contactEmail = 'subashdhamee@gmail.com';
       <form
         class="contact-form"
         data-contact-form
+        action={formId ? `https://formspree.io/f/${formId}` : undefined}
+        method="post"
         data-endpoint={formId ? `https://formspree.io/f/${formId}` : ''}
         data-mailto={contactEmail}
-        novalidate
       >
         <label>
           <span>Your name</span>
@@ -104,6 +105,7 @@ const contactEmail = 'subashdhamee@gmail.com';
 
     const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
     if (form) {
+      form.noValidate = true;
       const endpoint = form.dataset.endpoint ?? '';
       const mailto = form.dataset.mailto ?? '';
       const toast = document.querySelector<HTMLElement>('[data-toast]');
