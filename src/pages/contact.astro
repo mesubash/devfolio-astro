@@ -81,11 +81,15 @@ const contactEmail = 'subashdhamee@gmail.com';
                 : 'This opens your email app. Nothing is stored on this site.'
             }
           </p>
-          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
         </div>
       </form>
     </section>
   </main>
+
+  <div class="toast" data-toast hidden>
+    <p data-toast-message role="status" aria-live="polite"></p>
+    <button type="button" data-toast-dismiss>Dismiss</button>
+  </div>
 
   <Footer />
 
@@ -102,7 +106,25 @@ const contactEmail = 'subashdhamee@gmail.com';
     if (form) {
       const endpoint = form.dataset.endpoint ?? '';
       const mailto = form.dataset.mailto ?? '';
-      const status = form.querySelector<HTMLElement>('[data-form-status]');
+      const toast = document.querySelector<HTMLElement>('[data-toast]');
+      const toastMessage = toast?.querySelector<HTMLElement>('[data-toast-message]');
+      let toastTimer: ReturnType<typeof setTimeout> | null = null;
+
+      const hideToast = () => {
+        if (toast) toast.hidden = true;
+        if (toastTimer) clearTimeout(toastTimer);
+      };
+
+      // WCAG 2.2.1: a message on a timer needs a way to dismiss it by hand.
+      toast?.querySelector('[data-toast-dismiss]')?.addEventListener('click', hideToast);
+
+      const showToast = (message: string) => {
+        if (!toast || !toastMessage) return;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastMessage.textContent = message;
+        toast.hidden = false;
+        toastTimer = setTimeout(hideToast, 7000);
+      };
       const note = form.querySelector<HTMLElement>('[data-form-note]');
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 
@@ -189,7 +211,7 @@ const contactEmail = 'subashdhamee@gmail.com';
 
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        if (status) status.textContent = '';
+        hideToast();
 
         const values = readValues();
         const errors = validateAll(values);
@@ -206,14 +228,14 @@ const contactEmail = 'subashdhamee@gmail.com';
           return;
         }
         if (emailStatus === 'checking') {
-          if (status) status.textContent = 'Still checking that email — one moment.';
+          showToast('Still checking that email. One moment.');
           return;
         }
 
         // Honeypot filled means a bot. Show the success state, send nothing.
         if ((fieldEl('_gotcha')?.value ?? '') !== '') {
           form.hidden = true;
-          if (status) status.textContent = 'Message sent. Thanks — I read every one.';
+          showToast('Message sent. I read every one, so expect a reply.');
           return;
         }
 
@@ -239,11 +261,9 @@ const contactEmail = 'subashdhamee@gmail.com';
           if (!response.ok) throw new Error(`Formspree responded ${response.status}`);
           form.reset();
           if (note) note.hidden = true;
-          if (status) status.textContent = 'Message sent. Thanks — I read every one.';
+          showToast('Message sent. I read every one, so expect a reply.');
         } catch {
-          if (status) {
-            status.textContent = `That did not send. Email me directly at ${mailto}.`;
-          }
+          showToast(`That did not send. Email me directly at ${mailto}.`);
         } finally {
           if (button) {
             button.disabled = false;
