@@ -2,6 +2,12 @@
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Formspree form IDs are public endpoint identifiers, not credentials — they
+// ship in the HTML either way. Kept in an env var only so staging/prod can
+// point at different inboxes. Unset -> the form falls back to mailto:.
+const formId = import.meta.env.PUBLIC_FORMSPREE_FORM_ID ?? '';
+const contactEmail = 'subashdhamee@gmail.com';
 ---
 
 <BaseLayout
@@ -22,27 +28,61 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
       </header>
 
-      <form class="contact-form" data-contact-form>
+      <form
+        class="contact-form"
+        data-contact-form
+        data-endpoint={formId ? `https://formspree.io/f/${formId}` : ''}
+        data-mailto={contactEmail}
+        novalidate
+      >
         <label>
           <span>Your name</span>
-          <input name="name" type="text" autocomplete="name" required />
+          <input name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
+          <span class="field-error" id="err-name" data-error-for="name"></span>
         </label>
         <label>
           <span>Your email</span>
-          <input name="email" type="email" autocomplete="email" required />
+          <input
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            aria-describedby="err-email"
+          />
+          <span class="field-error" id="err-email" data-error-for="email"></span>
         </label>
         <label>
           <span>Message</span>
           <textarea
             name="message"
             rows="5"
-            maxlength="1200"
+            maxlength="2000"
             placeholder="What should I know?"
-            required></textarea>
+            required
+            aria-describedby="err-message"></textarea>
+          <span class="field-error" id="err-message" data-error-for="message"></span>
         </label>
+
+        {/* honeypot — bots fill this, humans never see it */}
+        <input
+          type="text"
+          name="_gotcha"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          class="honeypot"
+        />
+
         <div class="form-action">
-          <button type="submit">Open in email</button>
-          <p>This opens your email app. Nothing is stored on this site.</p>
+          <button type="submit">{formId ? 'Send message' : 'Open in email'}</button>
+          <p data-form-note>
+            {
+              formId
+                ? 'Sent straight to my inbox. No tracking, no newsletter.'
+                : 'This opens your email app. Nothing is stored on this site.'
+            }
+          </p>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
         </div>
       </form>
     </section>
@@ -51,20 +91,167 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <Footer />
 
   <script>
+    import {
+      checkEmailDeliverability,
+      isDisposable,
+      validateAll,
+      validateEmailFormat,
+      type ContactValues,
+    } from '../lib/contact-validation';
+
     const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+    if (form) {
+      const endpoint = form.dataset.endpoint ?? '';
+      const mailto = form.dataset.mailto ?? '';
+      const status = form.querySelector<HTMLElement>('[data-form-status]');
+      const note = form.querySelector<HTMLElement>('[data-form-note]');
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 
-    form?.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
+      // Live deliverability check state. One in-flight request at a time.
+      const apiRate = { current: 0 };
+      let apiAbort: AbortController | null = null;
+      let debounce: ReturnType<typeof setTimeout> | null = null;
+      let latestEmail = '';
+      let emailStatus: 'idle' | 'checking' | 'valid' | 'invalid' = 'idle';
 
-      const data = new FormData(form);
-      const name = String(data.get('name')).trim();
-      const email = String(data.get('email')).trim();
-      const message = String(data.get('message')).trim();
-      const subject = encodeURIComponent(`Portfolio message from ${name}`);
-      const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
+      const fieldEl = (name: string) =>
+        form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null;
 
-      window.location.href = `mailto:subashdhamee@gmail.com?subject=${subject}&body=${body}`;
-    });
+      function showErrors(errors: Record<string, string | undefined>) {
+        for (const name of ['name', 'email', 'message']) {
+          const slot = form!.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+          const input = fieldEl(name);
+          const message = errors[name] ?? '';
+          if (slot) slot.textContent = message;
+          input?.setAttribute('aria-invalid', message ? 'true' : 'false');
+        }
+        fieldEl(Object.keys(errors)[0] ?? '')?.focus();
+      }
+
+      function readValues(): ContactValues {
+        return {
+          name: fieldEl('name')?.value ?? '',
+          email: fieldEl('email')?.value ?? '',
+          message: fieldEl('message')?.value ?? '',
+        };
+      }
+
+      // Re-validate a field once it has already been flagged, so the error
+      // clears as the person fixes it rather than only on the next submit.
+      form.addEventListener('input', (event) => {
+        const target = event.target as HTMLElement;
+        const name = target.getAttribute('name') ?? '';
+        if (!['name', 'message'].includes(name)) return;
+        if (target.getAttribute('aria-invalid') !== 'true') return;
+        const errors = validateAll(readValues());
+        const slot = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+        const message = errors[name as keyof ContactValues] ?? '';
+        if (slot) slot.textContent = message;
+        target.setAttribute('aria-invalid', message ? 'true' : 'false');
+      });
+
+      const emailInput = fieldEl('email');
+      const emailSlot = form.querySelector<HTMLElement>('[data-error-for="email"]');
+
+      function setEmailState(state: typeof emailStatus, message = '') {
+        emailStatus = state;
+        if (emailSlot) emailSlot.textContent = message;
+        emailInput?.setAttribute('aria-invalid', state === 'invalid' ? 'true' : 'false');
+        emailInput?.setAttribute('data-check', state);
+      }
+
+      emailInput?.addEventListener('input', () => {
+        const value = emailInput.value;
+        latestEmail = value;
+        if (debounce) clearTimeout(debounce);
+        apiAbort?.abort();
+
+        if (!value.trim()) return setEmailState('idle');
+        if (!validateEmailFormat(value)) return setEmailState('idle');
+        if (isDisposable(value)) {
+          return setEmailState('invalid', 'Please use a permanent email address.');
+        }
+
+        setEmailState('checking', 'Checking that this mailbox exists…');
+        debounce = setTimeout(async () => {
+          if (value !== latestEmail) return;
+          apiAbort = new AbortController();
+          const result = await checkEmailDeliverability(value, apiRate, apiAbort.signal);
+          if (value !== latestEmail) return;
+          if (!result.valid) {
+            setEmailState('invalid', "That email doesn't appear to exist.");
+          } else if (result.disposable) {
+            setEmailState('invalid', 'Please use a permanent email address.');
+          } else {
+            setEmailState('valid');
+          }
+        }, 1500);
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (status) status.textContent = '';
+
+        const values = readValues();
+        const errors = validateAll(values);
+        if (Object.keys(errors).length > 0) {
+          showErrors(errors);
+          return;
+        }
+        showErrors({});
+
+        // A rejected mailbox blocks send; a check still running just waits.
+        if (emailStatus === 'invalid') {
+          setEmailState('invalid', "That email doesn't appear to exist.");
+          emailInput?.focus();
+          return;
+        }
+        if (emailStatus === 'checking') {
+          if (status) status.textContent = 'Still checking that email — one moment.';
+          return;
+        }
+
+        // Honeypot filled means a bot. Show the success state, send nothing.
+        if ((fieldEl('_gotcha')?.value ?? '') !== '') {
+          form.hidden = true;
+          if (status) status.textContent = 'Message sent. Thanks — I read every one.';
+          return;
+        }
+
+        if (!endpoint) {
+          const subject = encodeURIComponent(`Portfolio message from ${values.name}`);
+          const body = encodeURIComponent(
+            `${values.message}\n\nFrom: ${values.name}\nEmail: ${values.email}`,
+          );
+          window.location.href = `mailto:${mailto}?subject=${subject}&body=${body}`;
+          return;
+        }
+
+        if (button) {
+          button.disabled = true;
+          button.textContent = 'Sending…';
+        }
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(form),
+          });
+          if (!response.ok) throw new Error(`Formspree responded ${response.status}`);
+          form.reset();
+          if (note) note.hidden = true;
+          if (status) status.textContent = 'Message sent. Thanks — I read every one.';
+        } catch {
+          if (status) {
+            status.textContent = `That did not send. Email me directly at ${mailto}.`;
+          }
+        } finally {
+          if (button) {
+            button.disabled = false;
+            button.textContent = 'Send message';
+          }
+        }
+      });
+    }
   </script>
 </BaseLayout>

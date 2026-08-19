@@ -760,6 +760,37 @@ textarea:focus-visible {
   font-size: 0.86rem;
 }
 
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.field-error {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.contact-form :is(input, textarea)[aria-invalid='true'] {
+  border-bottom: 1px solid currentColor;
+}
+
+.contact-form input[data-check='checking'] + .field-error {
+  opacity: 0.7;
+}
+
+.form-status:empty {
+  display: none;
+}
+
 .site-footer {
   border-top: 1px solid var(--rule);
 }

@@ -33,12 +33,26 @@ The development server runs at `http://localhost:4321` by default.
 | `npm run check` | Validate Astro and TypeScript files |
 | `npm run build` | Generate the production site in `dist/` |
 | `npm run preview` | Preview the production build locally |
+| `npm run test:contact` | Run the contact-form validation checks |
 
 Before pushing a change, run:
 
 ```bash
-npm run check && npm run build
+npm run check && npm run test:contact && npm run build
 ```
+
+## Environment variables
+
+Copy `.env.example` to `.env` and fill it in. `.env` is gitignored; `.env.example` is the tracked template.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `PUBLIC_FORMSPREE_FORM_ID` | No | Formspree form ID (the part after `/f/`). Unset, the contact form falls back to opening the visitor's mail app. |
+| `PUBLIC_ABSTRACT_EMAIL_API_KEY` | No | AbstractAPI email-validation key for the live "does this mailbox exist" check. Unset, only the offline format and disposable-domain checks run. |
+
+Both are read at build time, so the host must have them set before `npm run build` — changing them in a dashboard requires a redeploy.
+
+**These values are not secret.** This is a static site: Astro inlines every `PUBLIC_*` variable into the shipped JavaScript, where anyone can read it. `.env` keeps them out of git and makes rotation a one-line change; it does not hide them. The Formspree ID is public by design. The AbstractAPI key is quota-limited and fails open, so the worst case is a stranger burning the quota — rotate it in the AbstractAPI dashboard if that happens. To make it genuinely private, add a server adapter, move the fetch into `src/pages/api/`, and drop the `PUBLIC_` prefix.
 
 ## Project structure
 
@@ -77,6 +91,7 @@ This is a static Astro site and does not require a server adapter.
 - Build command: `npm run build`
 - Output directory: `dist`
 - Recommended Node.js version: `24`
+- Environment variables: see the table above; set them in the host dashboard before building
 
 These settings work with Cloudflare Pages, Vercel, Netlify, or any static host.
 
