@@ -1,0 +1,33 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found | Subash Singh Dhami"
+  description="That page does not exist on subashsdhami.com.np."
+>
+  <Header />
+
+  <main id="main">
+    <section class="contact-page shell" aria-labelledby="notfound-title">
+      <header class="contact-page-heading">
+        <p class="eyebrow">404</p>
+        <h1 id="notfound-title">Not here.</h1>
+        <p>
+          That page does not exist, or it moved. The work and the contact form are both one link
+          away.
+        </p>
+      </header>
+
+      <div class="notfound-links">
+        <a class="large-link" href="/">Back to the start ↗</a>
+        <a class="large-link" href="/#work">Selected work ↗</a>
+        <a class="large-link" href="/contact/">Write to me ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

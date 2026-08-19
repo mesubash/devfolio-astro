@@ -792,6 +792,14 @@ textarea:focus-visible {
   display: none;
 }
 
+.notfound-links {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1.25rem;
+  margin-top: 4rem;
+}
+
 /* Floating back-to-top. Plain anchor to #top — Lenis (anchors: true) does
    the smooth scroll, so there is no click handler. */
 .to-top {
