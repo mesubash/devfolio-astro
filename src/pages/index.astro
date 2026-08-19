@@ -50,9 +50,9 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       </header>
 
       <div class="projects-scroll" data-project-sequence>
-        <aside class="project-rail" aria-hidden="true">
+        <aside class="project-rail">
           <div class="project-counter">
-            <div class="project-counter-numbers">
+            <div class="project-counter-numbers" aria-hidden="true">
               {projects.map((project, index) => (
                 <span
                   class:list={{ 'is-current': index === 0, 'is-after': index > 0 }}
@@ -62,13 +62,30 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
                 </span>
               ))}
             </div>
-            <p>Project <span>/ {projects.length.toString().padStart(2, '0')}</span></p>
+            <div class="project-counter-foot">
+              <p aria-hidden="true">
+                Project <span>/ {projects.length.toString().padStart(2, '0')}</span>
+              </p>
+              <a class="rail-link" href="https://github.com/mesubash" target="_blank" rel="noreferrer">
+                All repos ↗
+              </a>
+            </div>
           </div>
         </aside>
 
         <div class="projects">
           {projects.map((project, index) => <ProjectRow project={project} featured={index === 0} />)}
         </div>
+      </div>
+
+      <div class="work-outro shell">
+        <p>
+          Those are the ones worth walking through. The experiments, the half-finished, and the
+          rest stay in the open.
+        </p>
+        <a class="large-link" href="https://github.com/mesubash" target="_blank" rel="noreferrer">
+          All repositories on GitHub ↗
+        </a>
       </div>
     </section>
 
