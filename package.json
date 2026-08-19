@@ -15,7 +15,6 @@
   },
   "dependencies": {
     "@astrojs/mdx": "7.0.7",
-    "@astrojs/rss": "^4.0.19",
     "@tailwindcss/vite": "4.3.3",
     "astro": "7.2.4",
     "satteri": "0.10.3",
