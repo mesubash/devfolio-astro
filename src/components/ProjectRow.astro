@@ -15,7 +15,16 @@ const { order, title, subtitle, description, result, href, stack } = project.dat
   <div class="project-name">
     <h3>{title}</h3>
     <p>{subtitle}</p>
-    <a class="project-visit" href={href} target="_blank" rel="noreferrer">Visit project ↗</a>
+    <div class="project-action-zone" data-magnetic-zone>
+      <a class="project-visit" href={href} target="_blank" rel="noreferrer" data-magnetic-link>
+        <span class="project-visit-content" data-magnetic-content>
+          View project
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 12 12 4M6 4h6v6" />
+          </svg>
+        </span>
+      </a>
+    </div>
   </div>
   <div class="project-description">
     <p>{description}</p>
@@ -23,3 +32,34 @@ const { order, title, subtitle, description, result, href, stack } = project.dat
   </div>
   <p class="project-stack">{stack.join(' · ')}</p>
 </article>
+
+<script>
+  const precisePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-magnetic-zone]').forEach((zone) => {
+    const link = zone.querySelector<HTMLElement>('[data-magnetic-link]');
+    const content = zone.querySelector<HTMLElement>('[data-magnetic-content]');
+    if (!link || !content) return;
+
+    const reset = () => {
+      link.style.removeProperty('--magnetic-x');
+      link.style.removeProperty('--magnetic-y');
+      content.style.removeProperty('--magnetic-label-x');
+      content.style.removeProperty('--magnetic-label-y');
+    };
+
+    zone.addEventListener('pointermove', (event) => {
+      if (!precisePointer.matches || reduceMotion.matches) return;
+      const bounds = zone.getBoundingClientRect();
+      const offsetX = event.clientX - bounds.left - bounds.width / 2;
+      const offsetY = event.clientY - bounds.top - bounds.height / 2;
+      link.style.setProperty('--magnetic-x', `${offsetX * 0.28}px`);
+      link.style.setProperty('--magnetic-y', `${offsetY * 0.28}px`);
+      content.style.setProperty('--magnetic-label-x', `${offsetX * 0.12}px`);
+      content.style.setProperty('--magnetic-label-y', `${offsetY * 0.12}px`);
+    });
+
+    zone.addEventListener('pointerleave', reset);
+  });
+</script>
