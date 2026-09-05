@@ -1,0 +1,87 @@
+---
+// A scrolling band above the footer that doubles as the contact call to
+// action. The loop is a CSS animation over two identical groups: translating
+// the track by exactly half its width lands on the start of the second copy,
+// so it repeats seamlessly with no JavaScript and no library.
+const ITEMS = ['Write to me', 'Tell me what is stuck', 'I read every message'];
+---
+
+<a class="marquee" href="/contact/" aria-label="Write to me on the contact page">
+  <span class="marquee-track" data-marquee-track>
+    {
+      [0, 1].map((copy) => (
+        <span class="marquee-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {ITEMS.map((item) => (
+            <span class="marquee-item">
+              {item}
+              <i aria-hidden="true">&#8599;</i>
+            </span>
+          ))}
+        </span>
+      ))
+    }
+  </span>
+</a>
+
+<script>
+  // Scroll speeds the band up and flips it with the direction, then it eases
+  // back to its resting pace. playbackRate on the running CSS animation is the
+  // native equivalent of a timeline timeScale, so the loop itself stays in CSS.
+  const track = document.querySelector<HTMLElement>('[data-marquee-track]');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (track && !reduceMotion.matches) {
+    const animation = track.getAnimations()[0];
+
+    if (animation) {
+      const REST = 1;
+      const MAX = 9;
+      let target = REST;
+      let lastY = window.scrollY;
+      let frame = 0;
+
+      const settle = () => {
+        // Approach the target, then drift back toward the resting rate.
+        const rate = animation.playbackRate + (target - animation.playbackRate) * 0.12;
+        animation.playbackRate = Math.abs(rate) < 0.01 ? 0.01 : rate;
+        target += (REST - target) * 0.06;
+
+        if (Math.abs(animation.playbackRate - REST) > 0.02 || Math.abs(target - REST) > 0.02) {
+          frame = requestAnimationFrame(settle);
+        } else {
+          animation.playbackRate = REST;
+          frame = 0;
+        }
+      };
+
+      // Only react while the band is on screen. This site is scroll heavy, so
+      // an ungated listener would keep a rAF loop alive for most of a visit.
+      let visible = false;
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (!visible) {
+          target = REST;
+          animation.playbackRate = REST;
+          if (frame) {
+            cancelAnimationFrame(frame);
+            frame = 0;
+          }
+        }
+      }).observe(track);
+
+      addEventListener(
+        'scroll',
+        () => {
+          const delta = window.scrollY - lastY;
+          lastY = window.scrollY;
+          if (!delta || !visible) return;
+          // Direction of travel follows the scroll; speed follows its size.
+          const boost = Math.min(MAX, 1 + Math.abs(delta) * 0.28);
+          target = delta > 0 ? boost : -boost;
+          if (!frame) frame = requestAnimationFrame(settle);
+        },
+        { passive: true },
+      );
+    }
+  }
+</script>

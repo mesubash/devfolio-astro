@@ -1141,6 +1141,66 @@ html:not([data-js]) .theme-toggle {
   }
 }
 
+/* Marquee band. The loop is pure CSS: two identical groups, translated by
+   exactly half the track, so the seam lands on the start of the second copy.
+   No library, and nothing to run when the band is off screen. */
+.marquee {
+  display: block;
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(1.5rem, 4vw, 2.75rem);
+  color: var(--ink);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding-inline-end: 0.75em;
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.marquee-item i {
+  font-size: 0.42em;
+  font-style: normal;
+  transition: translate 0.25s ease;
+}
+
+.marquee:hover .marquee-item i {
+  translate: 0.1em -0.1em;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee-item i {
+    transition: none;
+  }
+}
+
 .site-footer {
   border-top: 1px solid var(--rule);
 }
