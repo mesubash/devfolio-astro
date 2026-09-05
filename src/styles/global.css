@@ -1783,33 +1783,37 @@ html:not([data-js]) .theme-toggle {
   inset: -0.4rem 0;
 }
 
-/* Custom pointer. It replaces the plain arrow only. Everything the browser
-   says something with stays native: the hand on anything clickable, the I-beam
-   over text, the resize handle on the message box, not-allowed on a disabled
-   control. Only under (hover: hover) and (pointer: fine), so touch is
-   untouched, and both declarations carry a keyword fallback, without which the
-   browser drops the rule outright. */
+/* Custom pointer, set at the root so it is the global default: there is no
+   state left where the operating system arrow can appear. Only under
+   (hover: hover) and (pointer: fine), so touch is untouched, and both
+   declarations carry a keyword fallback, without which the browser drops the
+   rule outright. */
 @media (hover: hover) and (pointer: fine) {
+  :root,
   body {
     cursor: url('/cursor-light.png') 9 4, default;
     cursor: image-set(url('/cursor-light.png') 1x, url('/cursor-light@2x.png') 2x) 9 4, default;
   }
 
+  :root[data-theme='dark'],
   :root[data-theme='dark'] body {
     cursor: url('/cursor-dark.png') 9 4, default;
     cursor: image-set(url('/cursor-dark.png') 1x, url('/cursor-dark@2x.png') 2x) 9 4, default;
   }
 
-  /* cursor inherits, so anything that should keep its own has to say so. */
+  /* cursor inherits, so anything that keeps its own has to say so. */
   :root :is(a, button, summary, label, [role='button']) {
     cursor: pointer;
   }
 
+  /* text, not auto. auto means "the browser decides", which is the I-beam over
+     the glyphs but the operating system arrow over the rest of the box, so the
+     empty edges of every paragraph fell back to the default pointer. */
   :root :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, time, blockquote, figcaption, code, pre) {
-    cursor: auto;
+    cursor: text;
   }
 
-  :root :is(input, textarea, select) {
+  :root :is(input:not([type='checkbox']):not([type='radio']), textarea) {
     cursor: auto;
   }
 
