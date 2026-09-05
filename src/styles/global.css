@@ -1783,30 +1783,37 @@ html:not([data-js]) .theme-toggle {
   inset: -0.4rem 0;
 }
 
-/* Custom pointer. Only where there is a real pointer to replace, so touch is
-   untouched. Form fields keep the native cursor on purpose: the I-beam, the
-   textarea resize handle, and not-allowed on a disabled control say things a
-   drawn arrow cannot, and a viewer who has enlarged their system pointer for
-   accessibility keeps it there. Every rule carries a keyword fallback, without
-   which the whole declaration is dropped. */
+/* Custom pointer. It replaces the plain arrow only. Everything the browser
+   says something with stays native: the hand on anything clickable, the I-beam
+   over text, the resize handle on the message box, not-allowed on a disabled
+   control. Only under (hover: hover) and (pointer: fine), so touch is
+   untouched, and both declarations carry a keyword fallback, without which the
+   browser drops the rule outright. */
 @media (hover: hover) and (pointer: fine) {
-  /* :root prefix so this matches the specificity of the cursor: pointer rules
-     already set on individual controls, and wins on source order. */
-  :root :is(body, a, button, summary, [role='button']) {
+  body {
     cursor: url('/cursor-light.png') 9 4, default;
     cursor: image-set(url('/cursor-light.png') 1x, url('/cursor-light@2x.png') 2x) 9 4, default;
   }
 
-  :root[data-theme='dark'] :is(body, a, button, summary, [role='button']) {
+  :root[data-theme='dark'] body {
     cursor: url('/cursor-dark.png') 9 4, default;
     cursor: image-set(url('/cursor-dark.png') 1x, url('/cursor-dark@2x.png') 2x) 9 4, default;
   }
 
-  :root :is(input, textarea, select, label, [disabled], [aria-disabled='true']) {
+  /* cursor inherits, so anything that should keep its own has to say so. */
+  :root :is(a, button, summary, label, [role='button']) {
+    cursor: pointer;
+  }
+
+  :root :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, time, blockquote, figcaption, code, pre) {
     cursor: auto;
   }
 
-  :root :is(button, [role='button'])[disabled] {
+  :root :is(input, textarea, select) {
+    cursor: auto;
+  }
+
+  :root :is(button, [role='button'], input, textarea)[disabled] {
     cursor: not-allowed;
   }
 }
