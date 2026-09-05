@@ -9,31 +9,60 @@
 // instead, so a GitHub outage or a markup change degrades the page rather
 // than breaking the build.
 
+export type Day = {
+  date: string;
+  level: number;
+  count: number;
+};
+
 export type Contributions = {
   total: number;
   activeDays: number;
   totalDays: number;
-  /** Most recent weeks, oldest first, each a run of 0-4 intensity levels. */
-  weeks: number[][];
+  /** Weeks, oldest first, each a run of 7 days. */
+  weeks: Day[][];
   lastActive: string | null;
 };
 
-const WEEKS = 12;
+const WEEKS = 53;
 
-/** Pulls the date/level pairs out of the calendar markup, oldest first. */
-export function parseCalendar(html: string): Array<[date: string, level: number]> {
-  const days: Array<[string, number]> = [];
-  const cell = /data-date="(\d{4}-\d{2}-\d{2})"[^>]*?data-level="(\d)"/g;
-  for (const match of html.matchAll(cell)) {
-    days.push([match[1], Number(match[2])]);
+/**
+ * Per-day counts live in a sibling <tool-tip for="..."> rather than on the
+ * cell, so they are collected separately and joined on the cell id.
+ */
+function parseCounts(html: string): Map<string, number> {
+  const counts = new Map<string, number>();
+  const tip = /<tool-tip[^>]*\bfor="([^"]+)"[^>]*>\s*(No|[\d,]+)\s+contributions?/g;
+  for (const [, id, value] of html.matchAll(tip)) {
+    counts.set(id, value === 'No' ? 0 : Number(value.replace(/,/g, '')));
   }
-  days.sort((a, b) => a[0].localeCompare(b[0]));
+  return counts;
+}
+
+/** Pulls one day out of each calendar cell, oldest first. */
+export function parseCalendar(html: string): Day[] {
+  const counts = parseCounts(html);
+  const days: Day[] = [];
+
+  for (const [tag] of html.matchAll(/<td\b[^>]*\bdata-date="\d{4}-\d{2}-\d{2}"[^>]*>/g)) {
+    const date = tag.match(/data-date="(\d{4}-\d{2}-\d{2})"/)?.[1];
+    const level = Number(tag.match(/data-level="(\d)"/)?.[1] ?? 0);
+    const id = tag.match(/\bid="([^"]+)"/)?.[1] ?? '';
+    if (!date) continue;
+    days.push({ date, level, count: counts.get(id) ?? 0 });
+  }
+
+  days.sort((a, b) => a.date.localeCompare(b.date));
   return days;
 }
 
-/** Reads the "N contributions" headline. Returns 0 when it is not present. */
+/**
+ * Reads the year total from the headline. Anchored on "in the last year"
+ * because every day tooltip also reads "N contributions", and matching one of
+ * those would report a single day as the annual figure.
+ */
 export function parseTotal(html: string): number {
-  const match = html.match(/([\d,]+)\s*\n?\s*contributions/i);
+  const match = html.match(/([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year/i);
   return match ? Number(match[1].replace(/,/g, '')) : 0;
 }
 
@@ -43,18 +72,19 @@ export function summarise(html: string): Contributions | null {
 
   // Trim to whole weeks so the grid has no ragged first column.
   const recent = days.slice(-(WEEKS * 7));
-  const weeks: number[][] = [];
-  for (let index = 0; index < recent.length; index += 7) {
-    weeks.push(recent.slice(index, index + 7).map(([, level]) => level));
+  const weeks: Day[][] = [];
+  for (let index = 0; index + 7 <= recent.length; index += 7) {
+    weeks.push(recent.slice(index, index + 7));
   }
+  if (weeks.length === 0) return null;
 
-  const active = days.filter(([, level]) => level > 0);
+  const active = days.filter((day) => day.level > 0);
   return {
-    total: parseTotal(html) || active.length,
+    total: parseTotal(html) || active.reduce((sum, day) => sum + day.count, 0) || active.length,
     activeDays: active.length,
     totalDays: days.length,
     weeks,
-    lastActive: active.at(-1)?.[0] ?? null,
+    lastActive: active.at(-1)?.date ?? null,
   };
 }
 
