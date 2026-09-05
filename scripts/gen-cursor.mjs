@@ -1,40 +1,69 @@
-// Renders the pointer cursor PNGs. Drawn here rather than sourced from an icon
-// pack so the shape is ours, matches the ink/paper tokens, and carries no
-// licence. Run when the shape changes:
+// Derives the dark-theme cursor from the light-theme art, and reports the
+// hotspot so the CSS can be kept in step.
+//
+// The supplied arrows are solid dark on transparent, which disappears against
+// the dark palette, so the dark variant is the same shape with RGB inverted
+// and alpha untouched. Re-run after replacing public/cursor-light*.png:
 //   npx -y playwright@1 ... node scripts/gen-cursor.mjs
+//
+// Playwright is a one-off tool here, not a project dependency.
 import { chromium } from 'playwright';
+import { readFile, writeFile } from 'node:fs/promises';
 
-const INK = '#272c30';
-const PAPER = '#ffffff';
-
-// Rounded pointer, tip at the top left so the hotspot sits at 2,2.
-const ARROW =
-  'M3 2.2 L3 21.5 Q3 23.2 4.5 22.2 L9.4 18.6 L12.4 25.6 Q13 27 14.4 26.4 L17 25.3 ' +
-  'Q18.4 24.7 17.8 23.3 L14.9 16.5 L21 16.2 Q22.9 16.1 21.6 14.7 L5.2 1.4 Q3.8 0.3 3 2.2 Z';
-
-const page = (size, fill, stroke) => `<!doctype html><html><head><style>
-  *{margin:0;padding:0}
-  html,body{width:${size}px;height:${size}px;background:transparent}
-  svg{display:block}
-</style></head><body>
-  <svg width="${size}" height="${size}" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-    <path d="${ARROW}" fill="${fill}" stroke="${stroke}" stroke-width="1.6"
-          stroke-linejoin="round" />
-  </svg>
-</body></html>`;
+const VARIANTS = [
+  ['public/cursor-light.png', 'public/cursor-dark.png', 32],
+  ['public/cursor-light@2x.png', 'public/cursor-dark@2x.png', 64],
+];
 
 const browser = await chromium.launch();
-for (const [name, fill, stroke] of [
-  ['light', INK, PAPER],
-  ['dark', PAPER, INK],
-]) {
-  for (const [size, suffix] of [[32, ''], [64, '@2x']]) {
-    const file = `public/cursor-${name}${suffix}.png`;
-    const p = await browser.newPage({ viewport: { width: size, height: size } });
-    await p.setContent(page(size, fill, stroke), { waitUntil: 'domcontentloaded' });
-    await p.screenshot({ path: file, omitBackground: true });
-    await p.close();
-    console.log('wrote', file);
-  }
+const page = await browser.newPage();
+
+for (const [source, target, size] of VARIANTS) {
+  const data = `data:image/png;base64,${(await readFile(source)).toString('base64')}`;
+  const result = await page.evaluate(
+    async ({ data, size }) => {
+      const img = new Image();
+      img.src = data;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const pixels = ctx.getImageData(0, 0, size, size);
+      const d = pixels.data;
+
+      // Topmost, then leftmost opaque pixel: the point of the arrow, which is
+      // what the hotspot has to sit on. The art carries transparent padding,
+      // so this is not the canvas corner.
+      let tipY = null;
+      let tipX = null;
+      for (let y = 0; y < size && tipY === null; y++) {
+        for (let x = 0; x < size; x++) {
+          if (d[(y * size + x) * 4 + 3] > 40) {
+            tipY = y;
+            tipX = x;
+            break;
+          }
+        }
+      }
+
+      for (let i = 0; i < d.length; i += 4) {
+        d[i] = 255 - d[i];
+        d[i + 1] = 255 - d[i + 1];
+        d[i + 2] = 255 - d[i + 2];
+      }
+      ctx.putImageData(pixels, 0, 0);
+      return { tipX, tipY, png: canvas.toDataURL('image/png') };
+    },
+    { data, size },
+  );
+
+  await writeFile(target, Buffer.from(result.png.split(',')[1], 'base64'));
+  const scale = size / 32;
+  console.log(
+    `${target}  hotspot in CSS px: ${Math.round(result.tipX / scale)} ${Math.round(result.tipY / scale)}`,
+  );
 }
+
 await browser.close();
+console.log('Keep the hotspot in global.css in step with the values above.');

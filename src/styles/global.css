@@ -1733,13 +1733,13 @@ html:not([data-js]) .theme-toggle {
   /* :root prefix so this matches the specificity of the cursor: pointer rules
      already set on individual controls, and wins on source order. */
   :root :is(body, a, button, summary, [role='button']) {
-    cursor: url('/cursor-light.png') 2 2, default;
-    cursor: image-set(url('/cursor-light.png') 1x, url('/cursor-light@2x.png') 2x) 2 2, default;
+    cursor: url('/cursor-light.png') 9 4, default;
+    cursor: image-set(url('/cursor-light.png') 1x, url('/cursor-light@2x.png') 2x) 9 4, default;
   }
 
   :root[data-theme='dark'] :is(body, a, button, summary, [role='button']) {
-    cursor: url('/cursor-dark.png') 2 2, default;
-    cursor: image-set(url('/cursor-dark.png') 1x, url('/cursor-dark@2x.png') 2x) 2 2, default;
+    cursor: url('/cursor-dark.png') 9 4, default;
+    cursor: image-set(url('/cursor-dark.png') 1x, url('/cursor-dark@2x.png') 2x) 9 4, default;
   }
 
   :root :is(input, textarea, select, label, [disabled], [aria-disabled='true']) {
