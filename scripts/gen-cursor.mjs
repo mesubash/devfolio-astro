@@ -24,7 +24,11 @@ const JOBS = [
   // The hand art came at 32px only, so there is no 2x for it. The supplied
   // white variant had a transparent interior, which read as an outline on the
   // dark palette, so the dark one is inverted from the black art like the rest.
-  { source: `${DIR}/link-source.png`, out: 'link-light', size: 32, hotspot: 'finger' },
+  // Outlined, because a cursor has to read against whatever is under it, not
+  // just against the page. A solid hand disappears over black body text and
+  // over an ink filled button; the halo is what every OS cursor uses.
+  { source: `${DIR}/link-source.png`, out: 'link-light', size: 32, hotspot: 'finger', outline: 2 },
+  { source: `${DIR}/link-source.png`, out: 'link-light@2x', size: 64, hotspot: 'finger', outline: 4 },
 ];
 
 const browser = await chromium.launch();
@@ -33,16 +37,46 @@ const page = await browser.newPage();
 for (const job of JOBS) {
   const data = `data:image/png;base64,${(await readFile(job.source)).toString('base64')}`;
   const result = await page.evaluate(
-    async ({ data, size, hotspot }) => {
+    async ({ data, size, hotspot, outline }) => {
       const img = new Image();
       img.src = data;
       await img.decode();
+
+      // Paints the silhouette in one flat colour.
+      const tint = (source, colour) => {
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        const g = c.getContext('2d');
+        g.drawImage(source, 0, 0, size, size);
+        g.globalCompositeOperation = 'source-in';
+        g.fillStyle = colour;
+        g.fillRect(0, 0, size, size);
+        return c;
+      };
+
+      // Ring of offset copies behind the shape, so the halo follows its edge.
+      const halo = (shape, colour, radius) => {
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        const g = c.getContext('2d');
+        const ring = tint(shape, colour);
+        for (let a = 0; a < 16; a++) {
+          const t = (a / 16) * Math.PI * 2;
+          g.drawImage(ring, Math.cos(t) * radius, Math.sin(t) * radius);
+        }
+        return c;
+      };
 
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = size;
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, size, size);
+      if (outline) {
+        ctx.drawImage(halo(img, '#ffffff', outline), 0, 0);
+        ctx.drawImage(tint(img, '#000000'), 0, 0);
+      } else {
+        ctx.drawImage(img, 0, 0, size, size);
+      }
 
       const pixels = ctx.getImageData(0, 0, size, size);
       const d = pixels.data;
@@ -89,7 +123,7 @@ for (const job of JOBS) {
       ctx.putImageData(pixels, 0, 0);
       return { hx, hy, light, dark: canvas.toDataURL('image/png') };
     },
-    { data, size: job.size, hotspot: job.hotspot },
+    { data, size: job.size, hotspot: job.hotspot, outline: job.outline ?? 0 },
   );
 
   const write = (name, url) =>

@@ -1802,24 +1802,19 @@ html:not([data-js]) .theme-toggle {
   }
 
   /* cursor inherits, so anything that keeps its own has to say so. The hand
-     art came at 32px only, so there is no 2x pair for this one. */
+     is outlined, so it reads over black body text and over an ink filled
+     button as well as over the page, which is why no control needs a special
+     case any more. */
   :root :is(a, button, summary, label, [role='button']) {
-    cursor: url('/cursors/link-light.png') 11 4, pointer;
+    cursor: url('/cursors/link-light.png') 11 2, pointer;
+    cursor: image-set(url('/cursors/link-light.png') 1x, url('/cursors/link-light@2x.png') 2x) 11 2,
+      pointer;
   }
 
   :root[data-theme='dark'] :is(a, button, summary, label, [role='button']) {
-    cursor: url('/cursors/link-dark.png') 11 4, pointer;
-  }
-
-  /* These three paint themselves in ink, and ink flips with the theme, so the
-     hand has to flip with them or it disappears into the control it is
-     pointing at. The rest of the page keeps the theme's own hand. */
-  :root :is(.skip-link, .project-visit, .to-top:hover) {
-    cursor: url('/cursors/link-dark.png') 11 4, pointer;
-  }
-
-  :root[data-theme='dark'] :is(.skip-link, .project-visit, .to-top:hover) {
-    cursor: url('/cursors/link-light.png') 11 4, pointer;
+    cursor: url('/cursors/link-dark.png') 11 2, pointer;
+    cursor: image-set(url('/cursors/link-dark.png') 1x, url('/cursors/link-dark@2x.png') 2x) 11 2,
+      pointer;
   }
 
   /* The keyword is text rather than auto: auto means "the browser decides",
