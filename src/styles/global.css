@@ -1791,26 +1791,39 @@ html:not([data-js]) .theme-toggle {
 @media (hover: hover) and (pointer: fine) {
   :root,
   body {
-    cursor: url('/cursor-light.png') 9 4, default;
-    cursor: image-set(url('/cursor-light.png') 1x, url('/cursor-light@2x.png') 2x) 9 4, default;
+    cursor: url('/cursors/pointer-light.png') 9 4, default;
+    cursor: image-set(url('/cursors/pointer-light.png') 1x, url('/cursors/pointer-light@2x.png') 2x) 9 4, default;
   }
 
   :root[data-theme='dark'],
   :root[data-theme='dark'] body {
-    cursor: url('/cursor-dark.png') 9 4, default;
-    cursor: image-set(url('/cursor-dark.png') 1x, url('/cursor-dark@2x.png') 2x) 9 4, default;
+    cursor: url('/cursors/pointer-dark.png') 9 4, default;
+    cursor: image-set(url('/cursors/pointer-dark.png') 1x, url('/cursors/pointer-dark@2x.png') 2x) 9 4, default;
   }
 
-  /* cursor inherits, so anything that keeps its own has to say so. */
+  /* cursor inherits, so anything that keeps its own has to say so. The hand
+     art came at 32px only, so there is no 2x pair for this one. */
   :root :is(a, button, summary, label, [role='button']) {
-    cursor: pointer;
+    cursor: url('/cursors/link-light.png') 11 4, pointer;
   }
 
-  /* text, not auto. auto means "the browser decides", which is the I-beam over
-     the glyphs but the operating system arrow over the rest of the box, so the
-     empty edges of every paragraph fell back to the default pointer. */
+  :root[data-theme='dark'] :is(a, button, summary, label, [role='button']) {
+    cursor: url('/cursors/link-dark.png') 11 4, pointer;
+  }
+
+  /* The keyword is text rather than auto: auto means "the browser decides",
+     which is an I-beam over the glyphs but the system arrow over the rest of
+     the box, so the empty edges of every paragraph fell back to the default. */
   :root :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, time, blockquote, figcaption, code, pre) {
-    cursor: text;
+    cursor: url('/cursors/text-light.png') 12 12, text;
+    cursor: image-set(url('/cursors/text-light.png') 1x, url('/cursors/text-light@2x.png') 2x) 12 12,
+      text;
+  }
+
+  :root[data-theme='dark'] :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, time, blockquote, figcaption, code, pre) {
+    cursor: url('/cursors/text-dark.png') 12 12, text;
+    cursor: image-set(url('/cursors/text-dark.png') 1x, url('/cursors/text-dark@2x.png') 2x) 12 12,
+      text;
   }
 
   :root :is(input:not([type='checkbox']):not([type='radio']), textarea) {
