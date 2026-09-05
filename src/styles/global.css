@@ -1817,6 +1817,23 @@ html:not([data-js]) .theme-toggle {
       pointer;
   }
 
+  /* The whole stack field is the interaction: moving across it drives the
+     marks, and each one is focusable. It should read as something to touch
+     rather than something to read, so the hand covers the caption text too. */
+  :root .stack-stage,
+  :root .stack-stage :is(figure, figcaption, strong, span, img, p) {
+    cursor: url('/cursors/link-light.png') 11 2, pointer;
+    cursor: image-set(url('/cursors/link-light.png') 1x, url('/cursors/link-light@2x.png') 2x) 11 2,
+      pointer;
+  }
+
+  :root[data-theme='dark'] .stack-stage,
+  :root[data-theme='dark'] .stack-stage :is(figure, figcaption, strong, span, img, p) {
+    cursor: url('/cursors/link-dark.png') 11 2, pointer;
+    cursor: image-set(url('/cursors/link-dark.png') 1x, url('/cursors/link-dark@2x.png') 2x) 11 2,
+      pointer;
+  }
+
   /* The keyword is text rather than auto: auto means "the browser decides",
      which is an I-beam over the glyphs but the system arrow over the rest of
      the box, so the empty edges of every paragraph fell back to the default. */
