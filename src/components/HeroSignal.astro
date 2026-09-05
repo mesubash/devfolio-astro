@@ -1,0 +1,41 @@
+---
+// The hero's bottom-right block. Shows the GitHub contribution grid when the
+// build could reach GitHub, and the time zone otherwise, so the corner is
+// never empty.
+import { getContributions } from '../lib/contributions';
+
+const contributions = await getContributions('mesubash');
+const weekCount = contributions?.weeks.length ?? 0;
+---
+
+{
+  contributions ? (
+    <div class="hero-signal">
+      <span class="hero-signal-figure">{contributions.total.toLocaleString('en-US')}</span>
+      <div class="hero-signal-side">
+        <p>Contributions</p>
+        <p class="hero-signal-sub">
+          {contributions.activeDays} active days in the last year
+        </p>
+      </div>
+      <div
+        class="contrib-grid"
+        role="img"
+        aria-label={`GitHub contribution activity for the last ${weekCount} weeks: ${contributions.activeDays} active days out of ${contributions.totalDays} in the past year.`}
+      >
+        {contributions.weeks.map((week) => (
+          <div class="contrib-week">
+            {week.map((level) => <span class="contrib-day" data-level={level} />)}
+          </div>
+        ))}
+      </div>
+    </div>
+  ) : (
+    <div class="hero-signal">
+      <span class="hero-signal-figure">+05:45</span>
+      <div class="hero-signal-side">
+        <p>Nepal Standard Time</p>
+      </div>
+    </div>
+  )
+}

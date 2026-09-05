@@ -256,7 +256,7 @@ textarea:focus-visible {
   display: grid;
   align-content: start;
   min-height: calc(100svh - 8rem);
-  padding-block: 2.5rem 1.5rem;
+  padding-block: 2rem 1rem;
 }
 
 .hero h1 {
@@ -275,7 +275,7 @@ textarea:focus-visible {
 
 .hero-intro {
   max-width: 34rem;
-  margin-top: 3.25rem;
+  margin-top: 2.25rem;
 }
 
 .hero-intro > p:first-child {
@@ -323,17 +323,17 @@ textarea:focus-visible {
   text-transform: uppercase;
 }
 
-.hero-clock {
+.hero-signal {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 1.25rem;
-  margin-top: 1.25rem;
+  gap: 0.6rem 1.25rem;
+  margin-top: 0.85rem;
   border-top: 1px solid var(--rule);
   padding-top: 1rem;
 }
 
-.hero-clock span {
+.hero-signal-figure {
   font-size: clamp(2.4rem, 6vw, 3.4rem);
   font-weight: 600;
   letter-spacing: -0.055em;
@@ -341,12 +341,60 @@ textarea:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.hero-clock p {
+.hero-signal-side p {
   margin: 0;
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.hero-signal-sub {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+}
+
+/* Contribution grid. Ink at four opacity steps rather than GitHub's green, so
+   it reads as part of this page instead of an embedded widget. */
+.contrib-grid {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 2px;
+  margin-top: 0.35rem;
+}
+
+@media (min-width: 48rem) {
+  .contrib-grid,
+  .contrib-week {
+    gap: 3px;
+  }
+}
+
+.contrib-week {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contrib-day {
+  width: clamp(5px, 1.1vw, 11px);
+  height: clamp(5px, 1.1vw, 11px);
+  background: var(--ink);
+  opacity: 0.08;
+}
+
+.contrib-day[data-level='1'] { opacity: 0.3; }
+.contrib-day[data-level='2'] { opacity: 0.52; }
+.contrib-day[data-level='3'] { opacity: 0.76; }
+.contrib-day[data-level='4'] { opacity: 1; }
+
+@media (max-width: 22.5rem) {
+  .contrib-grid {
+    display: none;
+  }
 }
 
 .section {
@@ -1094,13 +1142,13 @@ html:not([data-js]) .theme-toggle {
     margin-top: 0;
   }
 
-  .hero-clock {
+  .hero-signal {
     grid-column: 8 / 13;
     align-self: end;
     margin-top: 4rem;
   }
 
-  .hero-clock span {
+  .hero-signal-figure {
     font-size: clamp(3.6rem, 7vw, 5.6rem);
   }
 
@@ -1281,7 +1329,7 @@ html:not([data-js]) .theme-toggle {
     writing-mode: vertical-rl;
   }
 
-  .hero-clock {
+  .hero-signal {
     grid-column: 9 / 13;
     grid-row: 2;
   }

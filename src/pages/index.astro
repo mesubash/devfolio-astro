@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import HeroSignal from '../components/HeroSignal.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import WorkingSet from '../components/WorkingSet.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -37,10 +38,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         <p>Software engineer</p>
       </div>
 
-      <div class="hero-clock">
-        <span>+05:45</span>
-        <p>Nepal Standard Time</p>
-      </div>
+      <HeroSignal />
     </section>
 
     <section class="section work-section" id="work" aria-labelledby="work-title">

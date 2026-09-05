@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test:contact": "node --experimental-strip-types scripts/check-contact-validation.mjs",
-    "assets": "node scripts/gen-social-assets.mjs"
+    "assets": "node scripts/gen-social-assets.mjs",
+    "test:contributions": "node --experimental-strip-types scripts/check-contributions.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "7.0.7",
