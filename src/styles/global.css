@@ -122,10 +122,10 @@ textarea:focus-visible {
   z-index: 10;
   display: grid;
   grid-template-columns: 1fr auto;
-  row-gap: 1.35rem;
+  row-gap: 1rem;
   align-items: center;
-  min-height: 8rem;
-  padding-block: 1.2rem;
+  min-height: 6rem;
+  padding-block: 0.9rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -255,8 +255,11 @@ textarea:focus-visible {
   position: relative;
   display: grid;
   align-content: start;
-  min-height: calc(100svh - 8rem);
-  padding-block: 2rem 1rem;
+  /* Reserve the header's real rendered height. The mobile header lands at
+     about 7.15rem once the mark and the nav row are laid out; reserving less
+     pushed the hero past the fold by exactly that difference. */
+  min-height: calc(100svh - 7.15rem);
+  padding-block: 1.5rem 0.75rem;
 }
 
 .hero h1 {
@@ -275,7 +278,7 @@ textarea:focus-visible {
 
 .hero-intro {
   max-width: 34rem;
-  margin-top: 2.25rem;
+  margin-top: 1.5rem;
 }
 
 .hero-intro > p:first-child {
@@ -328,10 +331,16 @@ textarea:focus-visible {
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 0.6rem 1.25rem;
-  margin-top: 0.85rem;
+  margin-top: 0.6rem;
   border-top: 1px solid var(--rule);
   padding-top: 1rem;
   color: var(--ink);
+  /* On a short window the hero compresses until the decorative diagonal runs
+     through the graph. Paint the block over it so the line terminates at this
+     rule instead of crossing the cells. */
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
 }
 
 /* With the graph present the count steps down to a caption: the record is
@@ -345,7 +354,7 @@ textarea:focus-visible {
 .contrib-readout {
   display: block;
   overflow: hidden;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.4rem;
   font-size: 0.92rem;
   font-weight: 600;
   white-space: nowrap;
@@ -476,8 +485,9 @@ textarea:focus-visible {
 
 /* Below this the year does not fit; drop the oldest weeks rather than
    shrinking the cells into a smear. */
-/* Half a year on tablets: 53 columns would shrink the cells into a smear. */
-@media (max-width: 61.99rem) {
+/* Half a year on phones only: at tablet width the block runs full bleed, so
+   the full year fits with smaller cells than half a year would give. */
+@media (max-width: 47.99rem) {
   .contrib-week:nth-child(-n + 27) {
     display: none;
   }
@@ -494,12 +504,18 @@ textarea:focus-visible {
   }
 
   .contrib-week {
-    max-width: 8px;
+    max-width: 7px;
   }
 
   .contrib-grid,
   .contrib-week {
     gap: 2px;
+  }
+}
+
+@media (max-width: 23.5rem) {
+  .contrib-week {
+    max-width: 6px;
   }
 }
 

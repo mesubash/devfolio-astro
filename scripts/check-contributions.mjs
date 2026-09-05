@@ -52,13 +52,13 @@ assert.equal(summarise(''), null, 'empty response');
 assert.equal(summarise('<html>GitHub is down</html>'), null, 'unparseable markup');
 assert.equal(summarise(`<table>${day('2026-08-01', 1, 3)}</table>`), null, 'too little data');
 assert.equal(
-  summarise(`<table>${dates.slice(0, 10).map((d, i) => day(d, 1, 1)).join('')}</table>`).weeks.length,
+  summarise(`<table>${dates.slice(0, 10).map((d) => day(d, 1, 1)).join('')}</table>`).weeks.length,
   1,
   'a partial trailing week is dropped rather than rendered ragged',
 );
 
 // A total that cannot be read falls back to counting active days, never 0.
-const noTotal = summarise(`<table>${dates.map((d, i) => day(d, 1, 2)).join('')}</table>`);
+const noTotal = summarise(`<table>${dates.map((d) => day(d, 1, 2)).join('')}</table>`);
 assert.equal(noTotal.total, 28, 'with no headline, totals the per-day counts');
 
 console.log('contributions: all checks passed');
