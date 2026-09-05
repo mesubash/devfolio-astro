@@ -302,7 +302,7 @@ textarea:focus-visible {
 }
 
 .hero-detail {
-  display: grid;
+  display: none;
   grid-template-columns: 1fr auto;
   align-items: end;
   gap: 1rem;
@@ -483,39 +483,20 @@ textarea:focus-visible {
   }
 }
 
-/* Below this the year does not fit; drop the oldest weeks rather than
-   shrinking the cells into a smear. */
-/* Half a year on phones only: at tablet width the block runs full bleed, so
-   the full year fits with smaller cells than half a year would give. */
-@media (max-width: 47.99rem) {
-  .contrib-week:nth-child(-n + 27) {
-    display: none;
-  }
-}
-
-/* On a phone the cells are too small to read and the band costs the hero more
-   height than it earns. The count and the active-day line carry it instead. */
-/* On a phone the block has to earn its height: smaller cells, and the legend
-   and active-day line drop away. The graph itself stays, since it is the
-   point of the block. */
-@media (max-width: 47.99rem) {
-  .contrib-foot {
-    display: none;
-  }
-
-  .contrib-week {
-    max-width: 7px;
-  }
-
+/* Narrow screens: tighter gaps so 53 columns still read as separate cells
+   rather than one solid bar, and the legend drops away where there is no
+   room for it. The column count never changes: capping the cell width left
+   two thirds of the block empty wherever it ran full bleed. */
+@media (max-width: 41.99rem) {
   .contrib-grid,
   .contrib-week {
-    gap: 2px;
+    gap: 1px;
   }
 }
 
-@media (max-width: 23.5rem) {
-  .contrib-week {
-    max-width: 6px;
+@media (max-width: 30rem) {
+  .contrib-foot {
+    display: none;
   }
 }
 
@@ -1244,7 +1225,7 @@ html:not([data-js]) .theme-toggle {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 0 1.5rem;
     min-height: calc(100svh - 6.75rem);
-    padding-block: 3.5rem 2rem;
+    padding-block: 2rem 1rem;
   }
 
   .hero h1 {
@@ -1254,20 +1235,24 @@ html:not([data-js]) .theme-toggle {
 
   .hero-intro {
     grid-column: 1 / 7;
-    margin-top: 4rem;
+    margin-top: 1.75rem;
   }
 
   .hero-detail {
+    display: grid;
     grid-column: 7 / 13;
     grid-row: 1;
     align-self: center;
     margin-top: 0;
   }
 
+  /* Between this breakpoint and 62rem the hero is a grid but still narrow, so
+     the block takes the full width. Squeezed into seven columns the year came
+     out at 3px a cell. */
   .hero-signal {
-    grid-column: 6 / 13;
+    grid-column: 1 / 13;
     align-self: end;
-    margin-top: 4rem;
+    margin-top: 1.5rem;
   }
 
   .hero-signal-figure {
@@ -1425,6 +1410,7 @@ html:not([data-js]) .theme-toggle {
 
   .hero {
     grid-template-rows: 1fr auto;
+    padding-block: 3.5rem 2rem;
   }
 
   .hero h1 {
@@ -1438,6 +1424,10 @@ html:not([data-js]) .theme-toggle {
     grid-column: 1 / 6;
     grid-row: 2;
     align-self: end;
+    margin-top: 3rem;
+  }
+
+  .hero-signal {
     margin-top: 3rem;
   }
 
