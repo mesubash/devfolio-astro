@@ -1722,3 +1722,31 @@ html:not([data-js]) .theme-toggle {
   position: absolute;
   inset: -0.4rem 0;
 }
+
+/* Custom pointer. Only where there is a real pointer to replace, so touch is
+   untouched. Form fields keep the native cursor on purpose: the I-beam, the
+   textarea resize handle, and not-allowed on a disabled control say things a
+   drawn arrow cannot, and a viewer who has enlarged their system pointer for
+   accessibility keeps it there. Every rule carries a keyword fallback, without
+   which the whole declaration is dropped. */
+@media (hover: hover) and (pointer: fine) {
+  /* :root prefix so this matches the specificity of the cursor: pointer rules
+     already set on individual controls, and wins on source order. */
+  :root :is(body, a, button, summary, [role='button']) {
+    cursor: url('/cursor-light.png') 2 2, default;
+    cursor: image-set(url('/cursor-light.png') 1x, url('/cursor-light@2x.png') 2x) 2 2, default;
+  }
+
+  :root[data-theme='dark'] :is(body, a, button, summary, [role='button']) {
+    cursor: url('/cursor-dark.png') 2 2, default;
+    cursor: image-set(url('/cursor-dark.png') 1x, url('/cursor-dark@2x.png') 2x) 2 2, default;
+  }
+
+  :root :is(input, textarea, select, label, [disabled], [aria-disabled='true']) {
+    cursor: auto;
+  }
+
+  :root :is(button, [role='button'])[disabled] {
+    cursor: not-allowed;
+  }
+}
