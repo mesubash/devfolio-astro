@@ -88,6 +88,12 @@ export function summarise(html: string): Contributions | null {
   };
 }
 
+/**
+ * Note on the numbers: this endpoint answers as an anonymous visitor, so it
+ * only includes private-repository work when the profile has "Include private
+ * contributions on my profile" turned on. With that off the graph is honest
+ * but much sparser than the one the account owner sees while signed in.
+ */
 export async function getContributions(login: string): Promise<Contributions | null> {
   try {
     const response = await fetch(`https://github.com/users/${login}/contributions`, {
