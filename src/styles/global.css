@@ -1222,7 +1222,7 @@ html:not([data-js]) .theme-toggle {
   margin: 0;
 }
 
-/* Buy me a momo, in BuyMeMomo's colours (the same in both themes, like a brand badge). The momo bounces
+/* Buy Me Momo, in BuyMeMomo's colours (the same in both themes, like a brand badge). The momo bounces
    on hover. */
 .momo-button {
   display: inline-flex;
