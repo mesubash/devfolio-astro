@@ -1222,8 +1222,83 @@ html:not([data-js]) .theme-toggle {
   margin: 0;
 }
 
-.footer-links > p {
-  margin-top: 2rem;
+/* Buy me a momo, in BuyMeMomo's colours (the same in both themes, like a brand badge). The momo bounces
+   and steams on hover. */
+.momo-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  padding: 0.5rem 1.1rem 0.5rem 0.85rem;
+  border: 1.5px solid #244a96;
+  border-radius: 999px;
+  background: #fff;
+  color: #244a96;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.momo-button:hover,
+.momo-button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgb(36 74 150 / 25%);
+}
+
+.momo-icon {
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.momo-body {
+  stroke: #b81414;
+  transform-origin: 50% 90%;
+}
+
+.momo-steam {
+  stroke: #244a96;
+  opacity: 0.35;
+}
+
+.momo-button:hover .momo-body,
+.momo-button:focus-visible .momo-body {
+  animation: momo-bounce 0.6s ease;
+}
+
+.momo-button:hover .momo-steam,
+.momo-button:focus-visible .momo-steam {
+  opacity: 1;
+  animation: momo-steam 1.4s ease-in-out infinite;
+}
+
+@keyframes momo-bounce {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(1.08, 0.92); }
+  60% { transform: scale(0.96, 1.05) translateY(-1px); }
+}
+
+@keyframes momo-steam {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-1.5px); opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .momo-button,
+  .momo-button:hover .momo-body,
+  .momo-button:hover .momo-steam,
+  .momo-button:focus-visible .momo-body,
+  .momo-button:focus-visible .momo-steam {
+    transition: none;
+    animation: none;
+  }
 }
 
 .footer-note {
