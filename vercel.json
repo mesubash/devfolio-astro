@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/resume/subash-singh-dhami.pdf", "destination": "/resume/Subash_Singh_Dhami_Resume.pdf", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
