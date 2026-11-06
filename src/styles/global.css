@@ -1070,6 +1070,43 @@ html:not([data-js]) .theme-toggle {
   color: var(--muted);
 }
 
+.research-list {
+  border-top: 1px solid var(--rule);
+}
+
+.research-paper {
+  display: grid;
+  gap: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+  padding-block: 1.75rem;
+}
+
+.research-paper p {
+  margin: 0;
+}
+
+.research-paper h3 {
+  max-width: 40rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.research-paper div p:last-of-type {
+  max-width: 39rem;
+  margin-block: 1rem 1.25rem;
+  color: var(--muted);
+}
+
+.research-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
 .notfound-links {
   display: flex;
   flex-direction: column;
@@ -1376,7 +1413,8 @@ html:not([data-js]) .theme-toggle {
     padding-left: 1.25rem;
   }
 
-  .experience article {
+  .experience article,
+  .research-paper {
     display: grid;
     grid-template-columns: minmax(8rem, 0.8fr) 2fr;
     gap: 1.5rem;
