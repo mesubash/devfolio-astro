@@ -604,6 +604,12 @@ textarea:focus-visible {
   text-underline-offset: 0.3rem;
 }
 
+.project-source-note {
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
 .project-visit {
   --magnetic-x: 0px;
   --magnetic-y: 0px;

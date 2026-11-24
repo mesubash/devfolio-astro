@@ -12,6 +12,7 @@ const projects = defineCollection({
     result: z.string(),
     href: z.url(),
     sourceHref: z.url().optional(),
+    sourceNote: z.string().optional(),
     stack: z.array(z.string()).min(1),
     details: z.array(z.string()).min(2).max(4),
   }),

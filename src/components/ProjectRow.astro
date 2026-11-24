@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { project, featured = false } = Astro.props;
-const { order, title, subtitle, description, result, href, sourceHref, stack, details } =
+const { order, title, subtitle, description, result, href, sourceHref, sourceNote, stack, details } =
   project.data;
 ---
 
@@ -31,8 +31,10 @@ const { order, title, subtitle, description, result, href, sourceHref, stack, de
           </span>
         </a>
       </div>
-      {sourceHref && (
+      {sourceHref ? (
         <a class="project-source" href={sourceHref} target="_blank" rel="noreferrer">Source ↗</a>
+      ) : (
+        sourceNote && <span class="project-source-note">{sourceNote}</span>
       )}
     </div>
   </div>
