@@ -1,100 +1,122 @@
-# Devfolio Astro
+<p align="center">
+  <a href="https://devfolio-astro.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark.webp">
+      <img src=".github/readme/light.webp" width="100%" alt="Home page with a large name, a short intro and a GitHub contribution graph">
+    </picture>
+  </a>
+</p>
 
-Personal portfolio for Subash Singh Dhami, a software engineer based in Kathmandu, Nepal.
+<h1 align="center">devfolio-astro</h1>
 
-The site is intentionally static-first: Astro renders the portfolio to HTML, Tailwind provides the CSS toolchain, and a small native script handles the persistent color theme. Project content lives in a typed MDX collection.
+<p align="center">
+  A clean, type-led developer portfolio. Static, light and dark, and ready to make your own.
+</p>
 
-## Stack
+<p align="center">
+  <a href="https://devfolio-astro.vercel.app"><b>Live demo</b></a> ·
+  <a href="https://github.com/mesubash/devfolio-astro/generate"><b>Use this template</b></a>
+</p>
 
-- Astro 7
-- TypeScript (strict mode)
-- Tailwind CSS 4
-- MDX content collections
-- Native JavaScript for the theme toggle
+<p align="center">
+  <img src="https://img.shields.io/badge/Astro_7-272c30?style=flat-square&logo=astro&logoColor=white" alt="Astro 7">
+  <img src="https://img.shields.io/badge/Tailwind_CSS_4-272c30?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/TypeScript-272c30?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/license-MIT-272c30?style=flat-square" alt="MIT license">
+</p>
 
-React is not installed because the current interface does not need a client-side component runtime. Add an Astro React integration only when a genuinely stateful feature requires it.
+## What you get
 
-## Local development
+- **Projects as files.** Add an `.mdx` file and the home page picks it up.
+- **GitHub contribution graph.** Read at build time, with no token.
+- **Contact form.** Checks the input as people type and sends through Formspree. With no form ID, it opens their email app.
+- **Light and dark themes.** Follows the system setting and remembers a manual choice.
+- **No UI framework.** Plain Astro and a little JavaScript.
 
-Requires Node.js 22.12 or newer. Node.js 24 LTS is recommended.
+![Project section with a large project number, description and stack](.github/readme/work.webp)
 
-```bash
+## Quick start
+
+Needs Node.js 22.12 or newer.
+
+```sh
 npm install
-npm run dev
+npm run dev       # http://localhost:4321
 ```
 
-The development server runs at `http://localhost:4321` by default.
+## Make it yours
 
-## Commands
+The demo uses my details. Replace them before you publish:
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the Astro development server |
-| `npm run check` | Validate Astro and TypeScript files |
-| `npm run build` | Generate the production site in `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run test:contact` | Run the contact-form validation checks |
+| Change | Where |
+|---|---|
+| Name, intro, experience, research | `src/pages/index.astro` |
+| Projects | `src/content/projects/*.mdx` |
+| GitHub username for the graph | `src/components/HeroSignal.astro` |
+| Social links, logo, Buy Me Momo button | `src/components/Footer.astro`, `src/components/Header.astro` |
+| Email address | `src/pages/contact.astro`, `src/components/Footer.astro` |
+| Search and social metadata | `src/layouts/BaseLayout.astro`, `public/site.webmanifest` |
+| 404 page text | `src/pages/404.astro` |
+| Domain | `site` in `astro.config.mjs` |
+| Resume | `public/resume/resume.pdf` (a placeholder) |
+| Icons and social image | Edit `scripts/gen-social-assets.mjs`, then `npm run assets` |
 
-Before pushing a change, run:
-
-```bash
-npm run check && npm run test:contact && npm run build
-```
-
-## Environment variables
-
-Copy `.env.example` to `.env` and fill it in. `.env` is gitignored; `.env.example` is the tracked template.
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `PUBLIC_FORMSPREE_FORM_ID` | No | Formspree form ID (the part after `/f/`). Unset, the contact form falls back to opening the visitor's mail app. |
-| `PUBLIC_ABSTRACT_EMAIL_API_KEY` | No | AbstractAPI email-validation key for the live "does this mailbox exist" check. Unset, only the offline format and disposable-domain checks run. |
-
-Both are read at build time, so the host must have them set before `npm run build` — changing them in a dashboard requires a redeploy.
-
-**These values are not secret.** This is a static site: Astro inlines every `PUBLIC_*` variable into the shipped JavaScript, where anyone can read it. `.env` keeps them out of git and makes rotation a one-line change; it does not hide them. The Formspree ID is public by design. The AbstractAPI key is quota-limited and fails open, so the worst case is a stranger burning the quota — rotate it in the AbstractAPI dashboard if that happens. To make it genuinely private, add a server adapter, move the fetch into `src/pages/api/`, and drop the `PUBLIC_` prefix.
-
-## Project structure
-
-```text
-src/
-├── components/       Reusable Astro components
-├── content/projects/ Project entries written in MDX
-├── layouts/          Shared document layout and metadata
-├── pages/            File-based routes
-├── styles/           Tailwind entry point and design system
-└── content.config.ts Typed content collection schema
-```
-
-## Updating projects
-
-Add or edit an `.mdx` file in `src/content/projects/`. Each entry must match the schema in `src/content.config.ts`:
+A project file looks like this:
 
 ```yaml
 ---
 order: 1
 title: Project name
 subtitle: Short category
-description: One concise project description.
+description: What it does, in a sentence or two.
+result: How it turned out, or one decision you are proud of.
+href: https://example.com
+sourceHref: https://github.com/you/project   # optional
 stack:
   - Spring Boot
   - PostgreSQL
+details:            # two to four
+  - First highlight
+  - Second highlight
 ---
 ```
 
-The home page loads and orders these entries automatically.
+## Settings
 
-## Deployment
+Both are optional. Copy `.env.example` to `.env`:
 
-This is a static Astro site and does not require a server adapter.
+| Variable | What it does |
+|---|---|
+| `PUBLIC_FORMSPREE_FORM_ID` | Sends the contact form through Formspree |
+| `PUBLIC_ABSTRACT_EMAIL_API_KEY` | Checks that an email address can receive mail |
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Recommended Node.js version: `24`
-- Environment variables: see the table above; set them in the host dashboard before building
+Both end up in the browser bundle, so treat them as public.
 
-These settings work with Cloudflare Pages, Vercel, Netlify, or any static host.
+## Deploy
 
-## Dependency note
+Run `npm run build` and host the `dist/` folder anywhere static. `vercel.json` adds security headers on Vercel.
 
-`satteri` is pinned to `0.10.3` because the `0.10.4` Apple Silicon native package is currently unavailable from npm. Remove the direct pin and override after the complete upstream release is published and the build passes on all target platforms.
+The contribution graph updates on each deploy. For a daily refresh, add a deploy hook URL as a repository secret named `DEPLOY_HOOK`. Without it, the scheduled job does nothing.
+
+<details>
+<summary>All commands</summary>
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run check` | Check Astro and TypeScript files |
+| `npm run build` | Build to `dist/` |
+| `npm run preview` | Preview the build |
+| `npm run test:contact` | Test the contact form rules |
+| `npm run test:contributions` | Test the contribution graph parser |
+| `npm run assets` | Regenerate icons and the social image |
+
+`satteri` is pinned to `0.10.3` because the `0.10.4` Apple Silicon package was missing from npm.
+
+</details>
+
+## License
+
+[MIT](LICENSE) for the code. Please swap out my name, bio and project text.
+
+More templates: [notebook-dev-folio](https://github.com/mesubash/notebook-dev-folio) (handwritten) · [my-portfolio](https://github.com/mesubash/my-portfolio) (dark, 3D)
