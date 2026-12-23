@@ -24,8 +24,8 @@ const resting = contributions
         {resting}
       </span>
       <span class="contrib-grid" aria-hidden="true" data-contrib-grid>
-        {contributions.weeks.map((week) => (
-          <span class="contrib-week">
+        {contributions.weeks.map((week, w) => (
+          <span class="contrib-week" style={`--w:${w}`}>
             {week.map((day) => (
               <span class="contrib-day" data-level={day.level} data-date={day.date} data-count={day.count} />
             ))}

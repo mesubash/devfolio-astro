@@ -19,9 +19,9 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <main id="main">
     <section class="hero shell" aria-labelledby="hero-title">
       <h1 id="hero-title">
-        <span>Subash</span>
-        <span>Singh</span>
-        <span>Dhami.</span>
+        <span class="hero-line"><span>Subash</span></span>
+        <span class="hero-line"><span>Singh</span></span>
+        <span class="hero-line"><span>Dhami.</span></span>
       </h1>
 
       <div class="hero-intro">
@@ -43,7 +43,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
     <section class="section work-section" id="work" aria-labelledby="work-title">
       <header class="section-heading shell">
-        <h2 id="work-title">Selected work</h2>
+        <h2 id="work-title"><span class="rise">Selected work</span></h2>
         <p>01 / Work</p>
       </header>
 
@@ -133,7 +133,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
     <section class="section shell" id="research" aria-labelledby="research-title">
       <header class="section-heading">
-        <h2 id="research-title">Research</h2>
+        <h2 id="research-title"><span class="rise">Research</span></h2>
         <p>02 / Research</p>
       </header>
 
@@ -175,7 +175,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
     <section class="section shell" id="about" aria-labelledby="about-title">
       <header class="section-heading">
-        <h2 id="about-title">About</h2>
+        <h2 id="about-title"><span class="rise">About</span></h2>
         <p>03 / About</p>
       </header>
 
@@ -192,40 +192,42 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
         <div class="experience">
           <h3>Experience</h3>
-          <article>
-            <p class="date">Oct 2025 to present</p>
-            <div>
-              <h4>Software Engineer</h4>
-              <p>Himalayan Guardian Nepal · Kathmandu</p>
-              <p>
-                Spring Boot services for trip management, insurance checkout, and rescue workflows.
-                PostgreSQL/PostGIS and Redis, RabbitMQ jobs, WebSocket tracking, React and Next.js
-                front ends for sign-in and admin tools, and Docker-based CI/CD and servers.
-              </p>
-            </div>
-          </article>
-          <article>
-            <p class="date">Jul 2025 to Oct 2025</p>
-            <div>
-              <h4>Full-Stack Developer Intern</h4>
-              <p>Neoyaan Ltd · Kathmandu</p>
-              <p>
-                Main developer of a dairy supply-chain platform: a 60+ page Next.js app and 120+ REST
-                endpoints on Express, Prisma, and PostgreSQL, deployed with Docker.
-              </p>
-            </div>
-          </article>
-          <article>
-            <p class="date">Apr 2025 to Jun 2025</p>
-            <div>
-              <h4>Java Developer Intern</h4>
-              <p>InnoByte Services · Remote, India</p>
-              <p>
-                Spring Boot, MySQL, and Next.js application with more than ten REST endpoints and
-                JWT authentication.
-              </p>
-            </div>
-          </article>
+          <div class="experience-list">
+            <article>
+              <p class="date">Oct 2025 to present</p>
+              <div>
+                <h4>Software Engineer</h4>
+                <p>Himalayan Guardian Nepal · Kathmandu</p>
+                <p>
+                  Spring Boot services for trip management, insurance checkout, and rescue workflows.
+                  PostgreSQL/PostGIS and Redis, RabbitMQ jobs, WebSocket tracking, React and Next.js
+                  front ends for sign-in and admin tools, and Docker-based CI/CD and servers.
+                </p>
+              </div>
+            </article>
+            <article>
+              <p class="date">Jul 2025 to Oct 2025</p>
+              <div>
+                <h4>Full-Stack Developer Intern</h4>
+                <p>Neoyaan Ltd · Kathmandu</p>
+                <p>
+                  Main developer of a dairy supply-chain platform: a 60+ page Next.js app and 120+ REST
+                  endpoints on Express, Prisma, and PostgreSQL, deployed with Docker.
+                </p>
+              </div>
+            </article>
+            <article>
+              <p class="date">Apr 2025 to Jun 2025</p>
+              <div>
+                <h4>Java Developer Intern</h4>
+                <p>InnoByte Services · Remote, India</p>
+                <p>
+                  Spring Boot, MySQL, and Next.js application with more than ten REST endpoints and
+                  JWT authentication.
+                </p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
 
@@ -246,7 +248,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
     <section class="section home-contact shell" aria-labelledby="contact-title">
       <header class="section-heading">
-        <h2 id="contact-title">Write to me.</h2>
+        <h2 id="contact-title"><span class="rise">Write to me.</span></h2>
         <p>04 / Contact</p>
       </header>
       <div class="home-contact-copy">

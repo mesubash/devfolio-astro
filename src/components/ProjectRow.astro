@@ -14,7 +14,7 @@ const { order, title, subtitle, description, result, href, sourceHref, sourceNot
 <article
   class:list={['project', { 'project--featured': featured, 'is-active': featured }]}
   data-project-order={order}
-  style={`--project-order:${order}`}
+  style={`--project-order:${order};view-timeline-name:--project-${order};animation-timeline:--project-${order + 1}`}
 >
   <p class="project-index">{order.toString().padStart(2, '0')}</p>
   <div class="project-name">

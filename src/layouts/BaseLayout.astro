@@ -101,18 +101,9 @@ const person = {
       <span class="to-top-label">Back to top</span>
     </a>
     <script>
-      import Lenis from 'lenis';
-      import 'lenis/dist/lenis.css';
-
-      // anchors: true lets Lenis smooth-scroll the #top link itself.
-      // Smooth scroll takes control of the scroll position away from the
-      // reader, which is a vestibular trigger. Leave the native scroll alone
-      // when reduced motion is requested.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        // lerp below the 0.1 default: the stacked project cards read as rushed
-        // when the viewport catches up to the wheel too quickly.
-        new Lenis({ autoRaf: true, anchors: true, lerp: 0.075, wheelMultiplier: 0.9 });
-      }
+      // Smooth scroll and all scroll motion. Off entirely when reduced motion
+      // is requested: smooth scroll is a vestibular trigger.
+      import '../scripts/motion';
 
       // Reveal the floating button once #top is a full viewport behind us.
       // IntersectionObserver instead of a scroll listener: no per-frame work.

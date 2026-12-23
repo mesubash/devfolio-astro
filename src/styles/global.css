@@ -1949,3 +1949,202 @@ html:not([data-js]) .theme-toggle {
     cursor: not-allowed;
   }
 }
+
+/* Experience reads as a timeline: one rule down the roles, with a stop at
+   each date. A faint track is always there; the ink line and filled stops
+   are the resting state, and the motion block below only draws them in. */
+.experience-list {
+  position: relative;
+}
+
+.experience-list::before,
+.experience-list::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+}
+
+.experience-list::before {
+  background: var(--rule);
+}
+
+.experience-list::after {
+  background: var(--ink);
+  transform-origin: top;
+}
+
+.experience article {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.experience article::before {
+  content: '';
+  position: absolute;
+  top: calc(1.75rem + 0.3em);
+  left: -3px;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* Motion. Opt-in: nothing below runs when reduced motion is requested, and
+   every resting state is the plain layout, so a browser that skips these
+   rules loses only the movement. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Each line of the hero name is a mask its letters rise through. The
+     padding and matching negative margin widen it so descenders are not cut
+     by the 0.82 line height; grid stops those margins collapsing together.
+     The contribution year fills in week by week after it. */
+  .hero h1 {
+    display: grid;
+  }
+
+  .hero-line {
+    overflow: hidden;
+    margin-block: -0.12em -0.24em;
+    padding-block: 0.12em 0.24em;
+  }
+
+  /* Text split by the motion script rises inside these line masks. Extra
+     room below keeps descenders whole at the tight display line heights. */
+  .ln-mask {
+    margin-block: -0.08em -0.24em;
+    padding-block: 0.08em 0.24em;
+  }
+
+  /* Load entrances wait for the script so they do not flash before rising.
+     If the script never runs, they show anyway after a moment. */
+  html[data-js] :is(.hero, .contact-page) {
+    visibility: hidden;
+    animation: show-anyway 0s 2.5s forwards;
+  }
+
+  @keyframes show-anyway {
+    to { visibility: visible; }
+  }
+
+  /* Working set tools are dealt out from a pile; these feed the deal. */
+  .stack-mark {
+    --dx: 0px;
+    --dy: 0px;
+    --dr: 0deg;
+    translate: var(--dx) var(--dy);
+    rotate: var(--dr);
+  }
+
+  .contrib-week {
+    animation: week-in 420ms ease-out backwards;
+    animation-delay: calc(550ms + var(--w, 0) * 11ms);
+  }
+
+  /* Heading masks. min-content keeps the flex heading from shrinking under
+     its longest word now that overflow is hidden. */
+  h1:has(> .rise),
+  .section-heading h2 {
+    overflow: hidden;
+    min-width: min-content;
+    margin-bottom: -0.2em;
+    padding-block: 0.05em 0.2em;
+  }
+
+  /* Form rules draw in one after another, and the one being typed in
+     thickens, so the line answers the cursor. */
+  .contact-form label {
+    border-bottom-color: transparent;
+    background: linear-gradient(var(--ink), var(--ink)) no-repeat left bottom / 100% 1px border-box;
+    animation: rule-across 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    transition: background-size 200ms ease-out;
+  }
+
+  .contact-form label:nth-of-type(1) { animation-delay: 350ms; }
+  .contact-form label:nth-of-type(2) { animation-delay: 440ms; }
+  .contact-form label:nth-of-type(3) { animation-delay: 530ms; }
+
+  .contact-form label:focus-within {
+    background-size: 100% 2px;
+    animation: none;
+  }
+
+  @keyframes rule-across {
+    from { background-size: 0% 1px; }
+  }
+
+  @keyframes week-in {
+    from { opacity: 0; translate: 0 3px; }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Both share one reading line, 75% down the viewport: the rule's tip
+       sits on it, and a stop fills the moment the tip reaches its date. */
+    .experience-list::after,
+    .experience article::before {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view(0% 25%);
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+
+    .experience-list::after {
+      animation-name: rule-draw;
+    }
+
+    .experience article::before {
+      animation-name: stop-in;
+    }
+
+    @keyframes rule-draw {
+      from { scale: 1 0; }
+    }
+
+    @keyframes stop-in {
+      from { background: var(--bg); }
+    }
+  }
+}
+
+/* Project handoff. Each project names its view timeline and follows the
+   next one's (set inline in ProjectRow from `order`), so as the incoming
+   panel slides up, the one it covers sinks back a little. Independent scale
+   and filter leave the existing translate transition alone. */
+@supports (animation-timeline: view()) and (timeline-scope: none) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 62rem) {
+    /* ponytail: names cover orders 1-8; add more if the list grows. A gap
+       in `order` only skips the effect for the card before it. */
+    .projects-scroll .projects {
+      timeline-scope: --project-1, --project-2, --project-3, --project-4, --project-5,
+        --project-6, --project-7, --project-8;
+    }
+
+    .project {
+      --recede: 0.9;
+      transform-origin: 50% 0;
+      animation-name: project-recede;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-range: entry 0% entry 100%;
+    }
+
+    :root[data-theme='dark'] .project {
+      --recede: 0.75;
+    }
+
+    .project:focus-within {
+      animation-name: none;
+    }
+
+    @keyframes project-recede {
+      to { scale: 0.95; filter: brightness(var(--recede)); }
+    }
+  }
+}
